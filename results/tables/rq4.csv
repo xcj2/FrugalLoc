@@ -1,0 +1,7 @@
+Dataset,Method,file_top1,file_top3,file_top5,file_map5,file_mrr5,function_top1,function_top3,function_top5,function_map5,function_mrr5
+SWE-bench Lite,Qwen3.8-Flash,0.820,0.960,0.960,0.887,0.887,0.787,0.830,0.851,0.793,0.813
+SWE-bench Lite,DeepSeek-Flash,0.840,0.960,0.960,0.893,0.893,0.766,0.851,0.872,0.784,0.809
+SWE-bench Lite,gpt-6.1-sol,0.940,0.960,0.960,0.950,0.950,0.809,0.894,0.894,0.832,0.848
+SWE-bench Verified,Qwen3.8-Flash,0.780,0.940,0.940,0.844,0.857,0.795,0.864,0.886,0.764,0.834
+SWE-bench Verified,DeepSeek-Flash,0.800,0.920,0.940,0.846,0.858,0.795,0.886,0.909,0.769,0.842
+SWE-bench Verified,gpt-6.1-sol,0.920,0.960,0.960,0.935,0.937,0.818,0.886,0.909,0.788,0.858

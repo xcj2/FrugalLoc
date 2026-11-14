@@ -1,0 +1,515 @@
+{
+  "experiments": [
+    {
+      "rq": "rq1",
+      "dataset": "lite",
+      "name": "frugalloc",
+      "predictions": "predictions/rq1/lite/frugalloc.jsonl",
+      "instances": 300,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "verified",
+      "name": "frugalloc",
+      "predictions": "predictions/rq1/verified/frugalloc.jsonl",
+      "instances": 500,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "java",
+      "name": "frugalloc",
+      "predictions": "predictions/rq1/java/frugalloc.jsonl",
+      "instances": 128,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "lite",
+      "name": "agentless_fl",
+      "predictions": "predictions/rq1/lite/agentless_fl.jsonl",
+      "instances": 300,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "verified",
+      "name": "agentless_fl",
+      "predictions": "predictions/rq1/verified/agentless_fl.jsonl",
+      "instances": 500,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "lite",
+      "name": "orcaloca",
+      "predictions": "predictions/rq1/lite/orcaloca.jsonl",
+      "instances": 300,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "verified",
+      "name": "orcaloca",
+      "predictions": "predictions/rq1/verified/orcaloca.jsonl",
+      "instances": 500,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "lite",
+      "name": "locagent",
+      "predictions": "predictions/rq1/lite/locagent.jsonl",
+      "instances": 300,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "verified",
+      "name": "locagent",
+      "predictions": "predictions/rq1/verified/locagent.jsonl",
+      "instances": 500,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "java",
+      "name": "cosil",
+      "predictions": "predictions/rq1/java/cosil.jsonl",
+      "instances": 128,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "java",
+      "name": "agentless_fl",
+      "predictions": "predictions/rq1/java/agentless_fl.jsonl",
+      "instances": 128,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "lite",
+      "name": "cosil",
+      "predictions": "predictions/rq1/lite/cosil.jsonl",
+      "instances": 300,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq1",
+      "dataset": "verified",
+      "name": "cosil",
+      "predictions": "predictions/rq1/verified/cosil.jsonl",
+      "instances": 500,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq3",
+      "dataset": "lite",
+      "name": "complete",
+      "predictions": "predictions/rq3/lite/complete.jsonl",
+      "instances": 300,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq3",
+      "dataset": "lite",
+      "name": "without_file",
+      "predictions": "predictions/rq3/lite/without_file.jsonl",
+      "instances": 300,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq3",
+      "dataset": "lite",
+      "name": "without_function_text",
+      "predictions": "predictions/rq3/lite/without_function_text.jsonl",
+      "instances": 300,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq3",
+      "dataset": "verified",
+      "name": "complete",
+      "predictions": "predictions/rq3/verified/complete.jsonl",
+      "instances": 500,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq3",
+      "dataset": "verified",
+      "name": "without_file",
+      "predictions": "predictions/rq3/verified/without_file.jsonl",
+      "instances": 500,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq3",
+      "dataset": "verified",
+      "name": "without_function_text",
+      "predictions": "predictions/rq3/verified/without_function_text.jsonl",
+      "instances": 500,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq3",
+      "dataset": "lite",
+      "name": "without_codegraph",
+      "predictions": "predictions/rq3/lite/without_codegraph.jsonl",
+      "instances": 300,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq3",
+      "dataset": "verified",
+      "name": "without_codegraph",
+      "predictions": "predictions/rq3/verified/without_codegraph.jsonl",
+      "instances": 500,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "lite",
+      "name": "frugalloc",
+      "predictions": "predictions/rq2/lite/frugalloc.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "verified",
+      "name": "frugalloc",
+      "predictions": "predictions/rq2/verified/frugalloc.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "java",
+      "name": "frugalloc",
+      "predictions": "predictions/rq2/java/frugalloc.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "lite",
+      "name": "cosil",
+      "predictions": "predictions/rq2/lite/cosil.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "lite",
+      "name": "agentless_fl",
+      "predictions": "predictions/rq2/lite/agentless_fl.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "lite",
+      "name": "locagent",
+      "predictions": "predictions/rq2/lite/locagent.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "lite",
+      "name": "orcaloca",
+      "predictions": "predictions/rq2/lite/orcaloca.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "verified",
+      "name": "cosil",
+      "predictions": "predictions/rq2/verified/cosil.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "verified",
+      "name": "agentless_fl",
+      "predictions": "predictions/rq2/verified/agentless_fl.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "verified",
+      "name": "locagent",
+      "predictions": "predictions/rq2/verified/locagent.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "verified",
+      "name": "orcaloca",
+      "predictions": "predictions/rq2/verified/orcaloca.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "java",
+      "name": "cosil",
+      "predictions": "predictions/rq2/java/cosil.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq2",
+      "dataset": "java",
+      "name": "agentless_fl",
+      "predictions": "predictions/rq2/java/agentless_fl.jsonl",
+      "instances": 50,
+      "levels": [
+        "function"
+      ]
+    },
+    {
+      "rq": "rq4",
+      "dataset": "lite",
+      "name": "qwen",
+      "predictions": "predictions/rq4/lite/qwen.jsonl",
+      "instances": 50,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq4",
+      "dataset": "verified",
+      "name": "qwen",
+      "predictions": "predictions/rq4/verified/qwen.jsonl",
+      "instances": 50,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq4",
+      "dataset": "lite",
+      "name": "gpt",
+      "predictions": "predictions/rq4/lite/gpt.jsonl",
+      "instances": 50,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq4",
+      "dataset": "verified",
+      "name": "gpt",
+      "predictions": "predictions/rq4/verified/gpt.jsonl",
+      "instances": 50,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq4",
+      "dataset": "lite",
+      "name": "deepseek",
+      "predictions": "predictions/rq4/lite/deepseek.jsonl",
+      "instances": 50,
+      "levels": [
+        "file",
+        "function"
+      ]
+    },
+    {
+      "rq": "rq4",
+      "dataset": "verified",
+      "name": "deepseek",
+      "predictions": "predictions/rq4/verified/deepseek.jsonl",
+      "instances": 50,
+      "levels": [
+        "file",
+        "function"
+      ]
+    }
+  ],
+  "cost_experiments": [
+    {
+      "dataset": "lite",
+      "name": "frugalloc",
+      "records": "costs/lite/frugalloc.jsonl",
+      "predictions": "predictions/rq2/lite/frugalloc.jsonl"
+    },
+    {
+      "dataset": "verified",
+      "name": "frugalloc",
+      "records": "costs/verified/frugalloc.jsonl",
+      "predictions": "predictions/rq2/verified/frugalloc.jsonl"
+    },
+    {
+      "dataset": "java",
+      "name": "frugalloc",
+      "records": "costs/java/frugalloc.jsonl",
+      "predictions": "predictions/rq2/java/frugalloc.jsonl"
+    },
+    {
+      "dataset": "lite",
+      "name": "cosil",
+      "records": "costs/lite/cosil.jsonl",
+      "predictions": "predictions/rq2/lite/cosil.jsonl"
+    },
+    {
+      "dataset": "lite",
+      "name": "agentless_fl",
+      "records": "costs/lite/agentless_fl.jsonl",
+      "predictions": "predictions/rq2/lite/agentless_fl.jsonl"
+    },
+    {
+      "dataset": "lite",
+      "name": "locagent",
+      "records": "costs/lite/locagent.jsonl",
+      "predictions": "predictions/rq2/lite/locagent.jsonl"
+    },
+    {
+      "dataset": "lite",
+      "name": "orcaloca",
+      "records": "costs/lite/orcaloca.jsonl",
+      "predictions": "predictions/rq2/lite/orcaloca.jsonl"
+    },
+    {
+      "dataset": "verified",
+      "name": "cosil",
+      "records": "costs/verified/cosil.jsonl",
+      "predictions": "predictions/rq2/verified/cosil.jsonl"
+    },
+    {
+      "dataset": "verified",
+      "name": "agentless_fl",
+      "records": "costs/verified/agentless_fl.jsonl",
+      "predictions": "predictions/rq2/verified/agentless_fl.jsonl"
+    },
+    {
+      "dataset": "verified",
+      "name": "locagent",
+      "records": "costs/verified/locagent.jsonl",
+      "predictions": "predictions/rq2/verified/locagent.jsonl"
+    },
+    {
+      "dataset": "verified",
+      "name": "orcaloca",
+      "records": "costs/verified/orcaloca.jsonl",
+      "predictions": "predictions/rq2/verified/orcaloca.jsonl"
+    },
+    {
+      "dataset": "java",
+      "name": "cosil",
+      "records": "costs/java/cosil.jsonl",
+      "predictions": "predictions/rq2/java/cosil.jsonl"
+    },
+    {
+      "dataset": "java",
+      "name": "agentless_fl",
+      "records": "costs/java/agentless_fl.jsonl",
+      "predictions": "predictions/rq2/java/agentless_fl.jsonl"
+    }
+  ],
+  "prices_usd_per_million_tokens": {
+    "llm_input": "0.1142857142857142857142857142857143",
+    "llm_output": "0.3857142857142857142857142857142857",
+    "embedding_input": "0.02"
+  },
+  "evaluation": {
+    "cutoff": 5,
+    "deduplication": "first occurrence before cutoff",
+    "ap_denominator": "all distinct relevant targets",
+    "targetless_instances": "excluded separately at each localization level",
+    "rounding": "ROUND_HALF_UP"
+  }
+}
