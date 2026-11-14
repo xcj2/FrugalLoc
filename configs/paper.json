@@ -1,0 +1,30 @@
+{
+  "model": "qwen3.8-flash",
+  "temperature": 0,
+  "thinking": false,
+  "python_static_profile": "v4",
+  "candidate_files_before_model": 50,
+  "retained_files": 10,
+  "functions_before_reranking": 30,
+  "review_functions": 10,
+  "source_scale": 0.7076086956521721,
+  "crop_foreground_threshold": 160,
+  "source_interpolation": "BILINEAR",
+  "relation_image_transform": "none",
+  "review_output": "ranked_candidate_ids only",
+  "python_review_max_completion_tokens": 1280,
+  "java_review_max_completion_tokens": 1024,
+  "java_shared_function_ranking": true,
+  "java_shared_statement_selection": true,
+  "global_rrf_offset": 25,
+  "within_file_rrf_offset": 5,
+  "function_score_coefficients": {
+    "exact_identifier": 0.014,
+    "operation_match": 0.024,
+    "file_prior": 0.044
+  },
+  "source_crop_margin": 17,
+  "gpt_reasoning_effort": "low",
+  "gpt_min_completion_tokens": 4096,
+  "deepseek_thinking": "disabled"
+}

@@ -1,0 +1,35 @@
+{
+  "package": "frugalloc",
+  "version": "0.2.0",
+  "source_python_files": 87,
+  "existing_engine_modules_ast_equal": 55,
+  "aligned_core_definitions_equal": 13,
+  "languages": [
+    "Python",
+    "Java"
+  ],
+  "python_component_variants": [
+    "without-file",
+    "without-function-reranking",
+    "without-multimodal"
+  ],
+  "model_profiles": {
+    "qwen3.8-flash": "qwen",
+    "gpt-6.1-sol": "gpt-low",
+    "deepseek-flash": "deepseek-disabled"
+  },
+  "method_parameters": "configs/paper.json",
+  "packaging_adjustments": [
+    "FrugalLoc namespace",
+    "portable paths and imports",
+    "aligned Java stage dispatch",
+    "explicit component variant planning",
+    "provider wire parameters",
+    "frozen input export and replay",
+    "offline request guard",
+    "final prediction export"
+  ],
+  "model_calls_during_preparation": 0,
+  "results_modified": false,
+  "license_assigned": false
+}

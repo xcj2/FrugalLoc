@@ -1,0 +1,794 @@
+{
+  "scope": "FrugalLoc Python and aligned Java method, component ablations and model-specific replay",
+  "source_files": [
+    {
+      "path": "src/frugalloc/__init__.py",
+      "source_filename": "__init__.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "812a08b95c957c7c71997d336a4fb17abe34e5f1779e6a6e633de841c4b5cda8"
+    },
+    {
+      "path": "src/frugalloc/__main__.py",
+      "source_filename": "__main__.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "src/frugalloc/cli.py",
+      "source_filename": "cli.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "929a2d8c5987f4ec7fd932cf9102f04b1d3313179c45e3c4ba8d2d49571f2843"
+    },
+    {
+      "path": "src/frugalloc/engines/__init__.py",
+      "source_filename": "__init__.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "65c3785d2bc8e98da53546f5341c673d97e6f4e85ac6d9c3a36471dcefd009da"
+    },
+    {
+      "path": "src/frugalloc/engines/fusion/__init__.py",
+      "source_filename": "__init__.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "2e13396ceb19d06a99f07c35eb28b1512d17214e8e271dbf91a98410794cd2c1"
+    },
+    {
+      "path": "src/frugalloc/engines/fusion/apply_function_compact_v2_fileprior.py",
+      "source_filename": "apply_function_compact_v2_fileprior.py",
+      "original_sha256": "f170c757b28426c395e4e5f8925878b2748f9c7498517e2209f5554c1247ab81",
+      "release_sha256": "f170c757b28426c395e4e5f8925878b2748f9c7498517e2209f5554c1247ab81",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/fusion/evaluate_grouped_function_channels_v2.py",
+      "source_filename": "evaluate_grouped_function_channels_v2.py",
+      "original_sha256": "74e17ec7c327fc4e0f2d7a187f888277a5827208a1edf0675656dea4c67a7b00",
+      "release_sha256": "74e17ec7c327fc4e0f2d7a187f888277a5827208a1edf0675656dea4c67a7b00",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/fusion/tune_function_compact_lite_top30_v1.py",
+      "source_filename": "tune_function_compact_lite_top30_v1.py",
+      "original_sha256": "eb4de1bd68446ddfb9c5bc44fcf48593614a28fd38e853a8c0e29474b5bc709d",
+      "release_sha256": "eb4de1bd68446ddfb9c5bc44fcf48593614a28fd38e853a8c0e29474b5bc709d",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/fusion/tune_three_function_features_v4.py",
+      "source_filename": "tune_three_function_features_v4.py",
+      "original_sha256": "03dc0878008e7379f8a96ae9f24de224b007abe927a6c7b1994e2644c9a1405b",
+      "release_sha256": "03dc0878008e7379f8a96ae9f24de224b007abe927a6c7b1994e2644c9a1405b",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/java/__init__.py",
+      "source_filename": "__init__.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "2e13396ceb19d06a99f07c35eb28b1512d17214e8e271dbf91a98410794cd2c1"
+    },
+    {
+      "path": "src/frugalloc/engines/java/_release_paths.py",
+      "source_filename": "_release_paths.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "1b3f8f5ba849f11bc7ecf9ce80300c2d3b31f8f81cea3a5be435c2c55d1ea09c"
+    },
+    {
+      "path": "src/frugalloc/engines/java/java_codegraph_model_rerank.py",
+      "source_filename": "java_codegraph_model_rerank.py",
+      "original_sha256": "1aaaa7d53e37e9a7a804778ce6764ccb8649159b6116428989081dc3f0f9b237",
+      "release_sha256": "1aaaa7d53e37e9a7a804778ce6764ccb8649159b6116428989081dc3f0f9b237",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/java/java_current_static.py",
+      "source_filename": "java_current_static.py",
+      "original_sha256": "4dfdb88f55cded2e5be25f74f63a2b47084416e77503ab11d4d68e5ccc970776",
+      "release_sha256": "99bc992ce803a2059adc50efb16776336c4887177d3bb715454531738243737a",
+      "packaging_changes": [
+        "optional font environment override and Linux/macOS fallback; original Windows choices retained"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/java/java_file_model_rerank.py",
+      "source_filename": "java_file_model_rerank.py",
+      "original_sha256": "4df469978b41d40b4d7fae24b3eaef7ca70054f3569059e6d5c2e61a31375019",
+      "release_sha256": "4df469978b41d40b4d7fae24b3eaef7ca70054f3569059e6d5c2e61a31375019",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/java/java_function_from_file_rerank.py",
+      "source_filename": "java_function_from_file_rerank.py",
+      "original_sha256": "4d722788d89bf707ee748a73126f98c8f77a7f07fcb875f411c82378ebeeb535",
+      "release_sha256": "4d722788d89bf707ee748a73126f98c8f77a7f07fcb875f411c82378ebeeb535",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/java/java_function_model_rerank.py",
+      "source_filename": "java_function_model_rerank.py",
+      "original_sha256": "6d04a21bcf0785bed0535e5d665f8193f5acba6adbb11160243a597428e0d11a",
+      "release_sha256": "6d04a21bcf0785bed0535e5d665f8193f5acba6adbb11160243a597428e0d11a",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/java/java_function_semantic_fusion.py",
+      "source_filename": "java_function_semantic_fusion.py",
+      "original_sha256": "6b44eb62245565d237539d44a0c5af476baaa56188247900166445a4fd44737b",
+      "release_sha256": "6b44eb62245565d237539d44a0c5af476baaa56188247900166445a4fd44737b",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/__init__.py",
+      "source_filename": "__init__.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "2e13396ceb19d06a99f07c35eb28b1512d17214e8e271dbf91a98410794cd2c1"
+    },
+    {
+      "path": "src/frugalloc/engines/python/_release_paths.py",
+      "source_filename": "_release_paths.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "1b3f8f5ba849f11bc7ecf9ce80300c2d3b31f8f81cea3a5be435c2c55d1ea09c"
+    },
+    {
+      "path": "src/frugalloc/engines/python/probe_llm_behavior_seeds_v1.py",
+      "source_filename": "probe_llm_behavior_seeds_v1.py",
+      "original_sha256": "d00a67385d49de2de236130a502bc734f908341179dcf946816c4d112ca96be0",
+      "release_sha256": "ff9a9fba69af9c2331a2f3895e3443d211048e5e945ff6a630e83a49762affc3",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs",
+        "portable path default: runs/file/records.jsonl",
+        "portable path default: runs/function/records.jsonl"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/run_file_selective_responsibility_v2.py",
+      "source_filename": "run_file_selective_responsibility_v2.py",
+      "original_sha256": "5820d168e95de7c9e69eaa5bb4e6ec26c65485cc59bdc9f4a9827306af60a43b",
+      "release_sha256": "5820d168e95de7c9e69eaa5bb4e6ec26c65485cc59bdc9f4a9827306af60a43b",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/run_function_card_rerank_v1.py",
+      "source_filename": "run_function_card_rerank_v1.py",
+      "original_sha256": "e3a394596c97237ec3bfa93fdff89c4f41a5b1b2f6c9fd34324fbe591bc70b7c",
+      "release_sha256": "eb43159c5a7cf481ccdfdcf7c7c7c9917ce30335c5152eb497f98277471f1606",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs",
+        "portable path default: runs/function/records.jsonl"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/run_function_fullrank_v1.py",
+      "source_filename": "run_function_fullrank_v1.py",
+      "original_sha256": "02e2db8095e4d37e4dd67803fbef0ac1b53ceadf078d0ae8378ca25e30eb2abf",
+      "release_sha256": "fdb17a671ecf35ebcc9d3a58275546976f6e938e7d050bcde2e25a169d5638e4",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs",
+        "portable path default: runs/file/records.jsonl"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/run_function_rrf_v6.py",
+      "source_filename": "run_function_rrf_v6.py",
+      "original_sha256": "58a9d75c3e9b03e500e90c4787e155c7fdc854e7959036cb7ddec44c74bb550b",
+      "release_sha256": "b82734cea7b05f7c74a6c66d6e3a0ff3dd6c526beb9121b3dc7ac1ce432543c7",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs",
+        "portable path default: runs/file/records.jsonl"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/run_function_statement_visual_rerank_v1.py",
+      "source_filename": "run_function_statement_visual_rerank_v1.py",
+      "original_sha256": "f2dc18226938cb30b539f9db057bb5495252e21a75ee5414b2f414b7a52db8a9",
+      "release_sha256": "db6ba26957d398e0b4063adce737d1e7539afda3eb3afa499dd9264410c81c20",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/run_statement_two_stage_v1.py",
+      "source_filename": "run_statement_two_stage_v1.py",
+      "original_sha256": "3e1959101aa2e33c3a5055be591e0f398f4241cc8c11f9698e21223a1fc990ad",
+      "release_sha256": "c95d647291f0c5c6be34579db7ac37804c0f3d49c2881e48d816cd4da3e34d0d",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs",
+        "portable path default: runs/function/records.jsonl",
+        "optional font environment override and Linux/macOS fallback; original Windows choices retained"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/stable_review_contract.py",
+      "source_filename": "stable_review_contract.py",
+      "original_sha256": "7d4ee25679b2d54c5286fe0e00a93d49e8211c61f00394db43a2d150f9c8c1ec",
+      "release_sha256": "7d4ee25679b2d54c5286fe0e00a93d49e8211c61f00394db43a2d150f9c8c1ec",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_file_retrieval_v24.py",
+      "source_filename": "swebench_file_retrieval_v24.py",
+      "original_sha256": "250da6971199902801ef40a829832ad367aef6962fea39207f37b5b2df9b8f48",
+      "release_sha256": "250da6971199902801ef40a829832ad367aef6962fea39207f37b5b2df9b8f48",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_file_v30a_clean_evidence.py",
+      "source_filename": "swebench_file_v30a_clean_evidence.py",
+      "original_sha256": "3fee720100a818d06def9a1c3976ff6252dbece9bb87357bac8298518924f1e2",
+      "release_sha256": "3fee720100a818d06def9a1c3976ff6252dbece9bb87357bac8298518924f1e2",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_file_v30b_source_context.py",
+      "source_filename": "swebench_file_v30b_source_context.py",
+      "original_sha256": "74ee67e818997327f9b2202d28776a14d9daa496d0b00ea8abbf066947464f4d",
+      "release_sha256": "3d489f46e394cfc477447fcf95de57da5790edff9b05ef5dd0938f0832d787c2",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_fileonly_evidence_grid_v2.py",
+      "source_filename": "swebench_fileonly_evidence_grid_v2.py",
+      "original_sha256": "cb82196d3407502fb580eb1b4b1d3a7c7ea0d1d3d2f272f3390da748a01a93a2",
+      "release_sha256": "1b1d41196ef280a8a8adb89f7a7a92c14c6ca7b94fe0919db70091865f462256",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/graphs",
+        "portable path default: data/swebench_lite_test.jsonl"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_fileonly_llm_rerank_v1.py",
+      "source_filename": "swebench_fileonly_llm_rerank_v1.py",
+      "original_sha256": "298ea825cd1b87d628491e1b240d035b7ca1c19021d2dec99804b0db935594d8",
+      "release_sha256": "56d2d8312947c9d04f262c90325f8f884ed82265841717248cfb75e97ce698a6",
+      "packaging_changes": [
+        "portable path default: data/swebench_lite_test.jsonl"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_fileonly_ownership_v4.py",
+      "source_filename": "swebench_fileonly_ownership_v4.py",
+      "original_sha256": "e6c2fc3197e953bc4a6e47d13ddf248883bc7e7bbafae943cbaa6610c1457102",
+      "release_sha256": "9d213e8cf4b1d905a4af03ea7993e2604254d7c041799d09aa0bd238c0f73bd3",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: data/swebench_lite_test.jsonl"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_fileonly_static_v1.py",
+      "source_filename": "swebench_fileonly_static_v1.py",
+      "original_sha256": "5aa149024cbce78dd77cc98cf5eb10989aad99a31848fd44d64ef91bfd8ff083",
+      "release_sha256": "5fb8ec8ffb33e39f11d85d2880777babcb7c0ded6854d7355cd132fb61a75699",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/graphs",
+        "portable path default: data/swebench_lite_test.jsonl"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_fileonly_static_v2_from_v1.py",
+      "source_filename": "swebench_fileonly_static_v2_from_v1.py",
+      "original_sha256": "9ec267b0ce159d5c10427d0f5801d8be39f945653e65eb335ad2866e63d5f8ed",
+      "release_sha256": "9ec267b0ce159d5c10427d0f5801d8be39f945653e65eb335ad2866e63d5f8ed",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_fileonly_static_v3_from_v1.py",
+      "source_filename": "swebench_fileonly_static_v3_from_v1.py",
+      "original_sha256": "e287f863be8e061fde322f3f7a40561e102e40f4a281ec2281c89cda2f9e9a81",
+      "release_sha256": "e287f863be8e061fde322f3f7a40561e102e40f4a281ec2281c89cda2f9e9a81",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_fileonly_static_v4_compact.py",
+      "source_filename": "swebench_fileonly_static_v4_compact.py",
+      "original_sha256": "5778b66fb6d04d2e511bfad10351cc1ccecc510686038eeb17c66726968ce294",
+      "release_sha256": "5778b66fb6d04d2e511bfad10351cc1ccecc510686038eeb17c66726968ce294",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_function_behavior_v2.py",
+      "source_filename": "swebench_function_behavior_v2.py",
+      "original_sha256": "e1180eb4d5b5b930612d98a721d65deab5ff12146602af2ec5b3e56cebcabee7",
+      "release_sha256": "e1180eb4d5b5b930612d98a721d65deab5ff12146602af2ec5b3e56cebcabee7",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_function_local_statement_v1.py",
+      "source_filename": "swebench_function_local_statement_v1.py",
+      "original_sha256": "b89907651074b343d1d496da96b175bff57e8253750d50699c94f3755039835d",
+      "release_sha256": "b89907651074b343d1d496da96b175bff57e8253750d50699c94f3755039835d",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_interprocedural_graph_v1.py",
+      "source_filename": "swebench_interprocedural_graph_v1.py",
+      "original_sha256": "c9ef2555feca6abf8ac0c672269cec140e7231b01c973d72382248a49d76b66f",
+      "release_sha256": "c9ef2555feca6abf8ac0c672269cec140e7231b01c973d72382248a49d76b66f",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_multilevel_retrieval_v25.py",
+      "source_filename": "swebench_multilevel_retrieval_v25.py",
+      "original_sha256": "0bb1bf1fde102a9f8953d2e472b82e6fd245b878e072e69b8ea2f762706b6bc6",
+      "release_sha256": "0bb1bf1fde102a9f8953d2e472b82e6fd245b878e072e69b8ea2f762706b6bc6",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_patch_mapping_v2.py",
+      "source_filename": "swebench_patch_mapping_v2.py",
+      "original_sha256": "795279b0584a504806c188b3298e2fd42919a44f88bdffdbae8fbaedc636f607",
+      "release_sha256": "67f41367c0920ca87c08fd6811413f26a561242eda76fb17b7d77fbf6fafbb6d",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_program_graph_v11.py",
+      "source_filename": "swebench_program_graph_v11.py",
+      "original_sha256": "1fe76358f90f11643a22cb8184ddba7df5c742eb1491ef1aa5617ff050106b40",
+      "release_sha256": "1fe76358f90f11643a22cb8184ddba7df5c742eb1491ef1aa5617ff050106b40",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_file_relation_v9.py",
+      "source_filename": "swebench_stage1_file_relation_v9.py",
+      "original_sha256": "291f08c5d9180446a138cf7c18a04229b7c4148b7fe283ff4def424f4b1d0368",
+      "release_sha256": "7a6fc955e44f0e89becba326eaa9c01634ed995957782b699cb59be378dd3e62",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_file_v27.py",
+      "source_filename": "swebench_stage1_file_v27.py",
+      "original_sha256": "81e85238e2b6aec1f5739bbd8cf989ed32eff32a192fe91e50cc8b4bd526bd24",
+      "release_sha256": "9fedf1562228ca5fe23e67439e39d56b48bdc7eb5d146eb0493c5067b2f33920",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_function_responsibility_v4.py",
+      "source_filename": "swebench_stage1_function_responsibility_v4.py",
+      "original_sha256": "996ba95e092caa1710def0975c9946c8fdf0ee73bd1b42c36368333202eaf1f1",
+      "release_sha256": "996ba95e092caa1710def0975c9946c8fdf0ee73bd1b42c36368333202eaf1f1",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_graph_router_v22.py",
+      "source_filename": "swebench_stage1_graph_router_v22.py",
+      "original_sha256": "e1e639ed68a99a9b4ffd07ea901e8ac26bb7822f4604261152505976b5346180",
+      "release_sha256": "e10aeb95ad343d959f86ff92c1710de0d5a2d8028b06442fbc91434876357da6",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_hierarchical_v15.py",
+      "source_filename": "swebench_stage1_hierarchical_v15.py",
+      "original_sha256": "a1b0828757bfe8e55d5c850dce25302dd93947da01399a57691acb72acb21c6a",
+      "release_sha256": "2302aa69c53176eaab8723077dc8b09e2dc5b32f783b2fae6b6060e9b4a24976",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_integrated_llm_v20.py",
+      "source_filename": "swebench_stage1_integrated_llm_v20.py",
+      "original_sha256": "95c21882cc606b5d607e35d9af3f8545d3b779239a9cbf08a31935ef578cb81c",
+      "release_sha256": "5e9470255b42ff3aa1f4181e0001012eb44901864fdde70a75e88b915a480366",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_interproc_v13a.py",
+      "source_filename": "swebench_stage1_interproc_v13a.py",
+      "original_sha256": "6fe88cf8102de760072e3e98428849d614fdd20506a6a4be383d374fa70b88d9",
+      "release_sha256": "7bba5208f3e3131311d8bd53ed00dbe14bc960bf8549afe62c19f4a201889573",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_multichannel_v14.py",
+      "source_filename": "swebench_stage1_multichannel_v14.py",
+      "original_sha256": "6d06eb26f86bb69c155fb1c904474585d3d470bb039ef3f4d70964174e54f368",
+      "release_sha256": "7859cd7dfc560bbf5606edf60ab182dfe15d0287ac8b5a9fd803b856442188b9",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_multilevel_v25.py",
+      "source_filename": "swebench_stage1_multilevel_v25.py",
+      "original_sha256": "bbc8ef57f427246886eccda16e63b22122c6eb301ba28c9d9cbbb0575b4661a6",
+      "release_sha256": "32b00a7aa0dadc465d605e847539357ebde1359b47c069e2e9183fb15d073bbb",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_program_graph_v11.py",
+      "source_filename": "swebench_stage1_program_graph_v11.py",
+      "original_sha256": "1a73b1be26705e53987d864e9865fc1d0c2e933782b2fc089281596b5668bcfa",
+      "release_sha256": "f62837ff8ca7f8d62b8f532f4eb24934fd5f67f796f8413a28b6e7823cf1d92d",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_recall_v13r.py",
+      "source_filename": "swebench_stage1_recall_v13r.py",
+      "original_sha256": "ffa311df203fbd6ba591f2231833c83a12f959f7c227891c522a582116de25bd",
+      "release_sha256": "900d4128cf5d7064d9fbfa03c184ae57ea536e22fc9f86057065b6fc3203ade8",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_statement_v16.py",
+      "source_filename": "swebench_stage1_statement_v16.py",
+      "original_sha256": "8ba4216bbf3b204b50fb6d03c81b16cece71c3c6b02a8df37c3b1d30285a236c",
+      "release_sha256": "426b126101eb16a67096497211dbb255cb4a7d871f8b55e2f86b97fb810c3dc3",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/datasets",
+        "portable path default: .cache/frugalloc/graphs"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_stage1_static_graph_v10.py",
+      "source_filename": "swebench_stage1_static_graph_v10.py",
+      "original_sha256": "133ae6c742fdf739676a2b947a87eab6913333deb8ab75265112243a6012538c",
+      "release_sha256": "9df4471614a2a907bb3d43f38c5172d6d70f444943fb4321495dd76fa7cb2022",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_static_stage1.py",
+      "source_filename": "swebench_static_stage1.py",
+      "original_sha256": "fe9984a8f88b197624eb190a653cd536ad7c3318e856adce8d0b584cf3fe0e7c",
+      "release_sha256": "401d51f61dc33dafa4115e0ed891cfac9718c7f575b427d334fd241923da157b",
+      "packaging_changes": [
+        "portable path default: .cache/frugalloc/repos",
+        "portable path default: .cache/frugalloc/datasets",
+        "optional font environment override and Linux/macOS fallback; original Windows choices retained"
+      ]
+    },
+    {
+      "path": "src/frugalloc/engines/python/swebench_type_responsibility_graph_v5.py",
+      "source_filename": "swebench_type_responsibility_graph_v5.py",
+      "original_sha256": "5141dc8503253e4bf9d148233f8f07bae5ced74b029c416adc5f9176065b018c",
+      "release_sha256": "5141dc8503253e4bf9d148233f8f07bae5ced74b029c416adc5f9176065b018c",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/pipeline/__init__.py",
+      "source_filename": "__init__.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "f9b02e2764ff67087039a80eff95180d5f3ccd49c62953d8dcbfa1761eb14772"
+    },
+    {
+      "path": "src/frugalloc/pipeline/ablation_cards.py",
+      "source_filename": "run_no_function_text_rerank_ablation.py",
+      "origin": "existing ablation identity mapping",
+      "packaging_changes": [
+        "standalone helper module and imports"
+      ],
+      "release_sha256": "280147316bc62d558aa012dbb64ad4a2ccca838ef66be66f6c11b16fce8148a0",
+      "original_sha256": "557eb3eaf229fc4a3bf83ef66c7a6cd53c21f6ea75474aafd9fcb455e4b32230",
+      "extracted_functions": [
+        "extract_cards",
+        "card_id_for_candidate"
+      ]
+    },
+    {
+      "path": "src/frugalloc/pipeline/aligned_codegraph_stage.py",
+      "source_filename": "aligned_codegraph_stage.py",
+      "origin": "aligned Java implementation",
+      "original_sha256": "2397f5f6a45f859c89070111abfdf55e873aae43ab59cee851f3114f37940616",
+      "packaging_changes": [
+        "portable package-relative imports and paths"
+      ],
+      "release_sha256": "d986d6dffe2aff0ef699119554349801f52915a96c2190c3cac3539acc67a7c8"
+    },
+    {
+      "path": "src/frugalloc/pipeline/aligned_core.py",
+      "source_filename": "aligned_core.py",
+      "origin": "aligned Java implementation",
+      "original_sha256": "c75426eba4ea8be1defb9891aeb3613cef40dd28272c7f0faa717f7dc8d93eca",
+      "packaging_changes": [
+        "portable package-relative imports and paths"
+      ],
+      "release_sha256": "62042cbbff029210d70ef3f8ee29eb299186ffb1efbfec56b65a8858f1e84547"
+    },
+    {
+      "path": "src/frugalloc/pipeline/aligned_fusion_stage.py",
+      "source_filename": "aligned_fusion_stage.py",
+      "origin": "aligned Java implementation",
+      "original_sha256": "e6c040f1b51f0278bc545ebabe21eba2424b04178702364b80d595cf4c423caf",
+      "packaging_changes": [
+        "portable package-relative imports and paths"
+      ],
+      "release_sha256": "ec34c4140e59d6dbfc4c84e8584efc89fb6595546728ce30cdd44bfff99c1c26"
+    },
+    {
+      "path": "src/frugalloc/pipeline/aligned_semantic_stage.py",
+      "source_filename": "aligned_semantic_stage.py",
+      "origin": "aligned Java implementation",
+      "original_sha256": "e82d1e586580d1475ff9eb1885a2828ced752f088abb794fa0d6a5a4c6d6fcf5",
+      "packaging_changes": [],
+      "release_sha256": "e82d1e586580d1475ff9eb1885a2828ced752f088abb794fa0d6a5a4c6d6fcf5"
+    },
+    {
+      "path": "src/frugalloc/pipeline/aligned_text_stage.py",
+      "source_filename": "aligned_text_stage.py",
+      "origin": "aligned Java implementation",
+      "original_sha256": "13b766fda7ebff1e5909330fbd79095d9df2f7f3de83187fa7bec01c4ffc0526",
+      "packaging_changes": [],
+      "release_sha256": "13b766fda7ebff1e5909330fbd79095d9df2f7f3de83187fa7bec01c4ffc0526"
+    },
+    {
+      "path": "src/frugalloc/pipeline/bootstrap.py",
+      "source_filename": "bootstrap_compressed_20261030.py",
+      "original_sha256": "514df452fd6f6617a22719ee7e030f1160b5a049f0761b0670eebeaedee5bbd7",
+      "release_sha256": "de01ccff2fdd8b107e145cabfcb35645c70be8b84409b9bce7fef2bbb98e5801",
+      "packaging_changes": [
+        "removed original user-site directory injection",
+        "explicit API-denial guard for offline checks",
+        "provider wire-parameter adapter and optional environment proxy"
+      ]
+    },
+    {
+      "path": "src/frugalloc/pipeline/common_prompt_adapter.py",
+      "source_filename": "common_prompt_adapter.py",
+      "original_sha256": "c2f1b42ebf8c0f9691c37bd82e9f6df4a546d3c1fef2c4b1226a5dbff1a155d5",
+      "release_sha256": "c2f1b42ebf8c0f9691c37bd82e9f6df4a546d3c1fef2c4b1226a5dbff1a155d5",
+      "packaging_changes": [
+        "standalone helper extracted verbatim from the active implementation; see code-review package provenance"
+      ]
+    },
+    {
+      "path": "src/frugalloc/pipeline/final_predictions.py",
+      "source_filename": "final_predictions.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "b4db3eb079d8e9e33e9a2dc19ebbe7d0f75066d4eaf3b1a23f0447f49d2a342b"
+    },
+    {
+      "path": "src/frugalloc/pipeline/function_details_stage.py",
+      "source_filename": "function_details_stage.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "1f281dcfcd7eeb38b07e1bf59ea32299cdd86f629ec485af60012babe5ba0d89"
+    },
+    {
+      "path": "src/frugalloc/pipeline/fusion_review_contract.py",
+      "source_filename": "run_rq3_cached_ablation_20261029.py",
+      "origin": "existing ablation prompt helper",
+      "packaging_changes": [
+        "standalone helper module and imports"
+      ],
+      "release_sha256": "57ac42b5b8edfd05e9ea9d95f75ee503981f6d4f30af5c99d2c1739090f4bcba",
+      "original_sha256": "44f4d49492eba0081d479821cc06f56db9e88b5f1a0b60ebac142165db2bd23a",
+      "extracted_functions": [
+        "build_fusion_prompt"
+      ]
+    },
+    {
+      "path": "src/frugalloc/pipeline/java_pipeline.py",
+      "source_filename": "java_pipeline.py",
+      "origin": "aligned Java implementation",
+      "original_sha256": "95bf55b509e8b6fd9453b2e01dddeeb176004eb6ef2668137b7ffa89deca2faa",
+      "packaging_changes": [
+        "portable package-relative imports and paths"
+      ],
+      "release_sha256": "bd5dd86b2a177bdd539200349092e04b90a00ab8d977f8706a515ac620783828"
+    },
+    {
+      "path": "src/frugalloc/pipeline/model_profiles.py",
+      "source_filename": "model_profiles.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "c139df7a5e53c764085a6785b1a45b6dcaf321e3edde451bf4c45ac5105f5bc3"
+    },
+    {
+      "path": "src/frugalloc/pipeline/prepare_java_static.py",
+      "source_filename": "prepare_java_static.py",
+      "original_sha256": "0a583d569c5b2e2ae86fcbc7b0518d0432e2065dfde281390dad58c022215ef0",
+      "release_sha256": "0a583d569c5b2e2ae86fcbc7b0518d0432e2065dfde281390dad58c022215ef0",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/pipeline/prepare_static.py",
+      "source_filename": "prepare_static.py",
+      "original_sha256": "ea0ab077ef38ab777f583984b8d1ffcb5ef5a0e2f009b56ed9b1a6b05cf80aaa",
+      "release_sha256": "ea0ab077ef38ab777f583984b8d1ffcb5ef5a0e2f009b56ed9b1a6b05cf80aaa",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/pipeline/prepare_variant.py",
+      "source_filename": "prepare_variant.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "7f9beee258d6de13dd02e87740a2969e44068966fe8b3a41f573b262431b5344"
+    },
+    {
+      "path": "src/frugalloc/pipeline/ranking_compat.py",
+      "source_filename": "ranking_compat.py",
+      "original_sha256": "5b698b803a8ac8ed2f9d1fcb099273cd59db0692542562a7bf0eba2c745c1cac",
+      "release_sha256": "5b698b803a8ac8ed2f9d1fcb099273cd59db0692542562a7bf0eba2c745c1cac",
+      "packaging_changes": [
+        "standalone helper extracted verbatim from the active implementation; see code-review package provenance"
+      ]
+    },
+    {
+      "path": "src/frugalloc/pipeline/ranking_only_review_contract.py",
+      "source_filename": "ranking_only_review_contract.py",
+      "original_sha256": "c6168a0783004b8ad509555d7cdbe5086285869cc3e030e99358bb55e660f82c",
+      "release_sha256": "c6168a0783004b8ad509555d7cdbe5086285869cc3e030e99358bb55e660f82c",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/pipeline/review_stage.py",
+      "source_filename": "compressed_codegraph_stage_20261030.py",
+      "original_sha256": "d9b47d1486e4c3f9d8b8a183ac8387d353e024f0e6c2ea4dda2b1018a0c17d38",
+      "release_sha256": "10313d20d403e709fb83b1d6761417a9b1d1deded6b4cd94aaecdcf227d9ce30",
+      "packaging_changes": [
+        "relative packaged module search paths",
+        "imports of extracted helpers renamed; prompts, image transform and request parameters unchanged",
+        "existing fusion-only prompt selection for the no-function-reranking variant"
+      ]
+    },
+    {
+      "path": "src/frugalloc/pipeline/runner.py",
+      "source_filename": "run_cost_compressed_20261030.py",
+      "original_sha256": "0d2c35fc0342aee014df0deb8f602a4b25a563637ec4d9c5dce39bdba2ff0821",
+      "release_sha256": "87c6f3c4e05f1ac7252bd7c3775332fe3f8341fde24e84bd9ec5e780ad19151b",
+      "packaging_changes": [
+        "relative packaged engine paths",
+        "packaged stage filenames; stage flags and order unchanged",
+        "explicit aligned Java planner, component variants, model profiles and final prediction export"
+      ]
+    },
+    {
+      "path": "src/frugalloc/pipeline/source_visibility.py",
+      "source_filename": "source_visibility.py",
+      "original_sha256": "50a33ae53cd910c5684da158c774df495118e972d0160f4167f4e091b76320be",
+      "release_sha256": "50a33ae53cd910c5684da158c774df495118e972d0160f4167f4e091b76320be",
+      "packaging_changes": [
+        "standalone helper extracted verbatim from the active implementation; see code-review package provenance"
+      ]
+    },
+    {
+      "path": "src/frugalloc/pipeline/stable_review_contract.py",
+      "source_filename": "stable_review_contract.py",
+      "original_sha256": "7d4ee25679b2d54c5286fe0e00a93d49e8211c61f00394db43a2d150f9c8c1ec",
+      "release_sha256": "7d4ee25679b2d54c5286fe0e00a93d49e8211c61f00394db43a2d150f9c8c1ec",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/pipeline/telemetry.py",
+      "source_filename": "telemetry.py",
+      "original_sha256": "10df9bc7f74f5eb5a3a490f222d625b440b213e42c6920835a05f3b9f2474246",
+      "release_sha256": "10df9bc7f74f5eb5a3a490f222d625b440b213e42c6920835a05f3b9f2474246",
+      "packaging_changes": []
+    },
+    {
+      "path": "src/frugalloc/repositories.py",
+      "source_filename": "repositories.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "89f0161e254c846903bfe3773b6f3684b64f2a7369b3f95719753850001626fa"
+    },
+    {
+      "path": "src/frugalloc/review_experiments.py",
+      "source_filename": "review_experiments.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "00618fe73911fbae9e70aebeff8078ec8cdeecaf33d45e1f5eddf607fae6cecc"
+    },
+    {
+      "path": "tests/test_alignment.py",
+      "source_filename": "test_alignment.py",
+      "origin": "aligned Java offline checks",
+      "packaging_changes": [
+        "portable package import path"
+      ],
+      "release_sha256": "2fb120231a65cad69e6f1951a0587faf981c72e6e6841b440c5cb512d81a7209",
+      "original_sha256": "c7ed95921f35273e7ef83969bc9b339059339e2abcc188156e55084d4ce4b988"
+    },
+    {
+      "path": "tests/test_experiments.py",
+      "source_filename": "test_experiments.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "01b4f2f20c33c3bb111504ec1ba11213a43d416ebc07d82cb43340b8f29756e6"
+    },
+    {
+      "path": "tests/test_offline.py",
+      "source_filename": "test_offline.py",
+      "origin": "public package and experiment orchestration",
+      "packaging_changes": [
+        "public namespace, portable entry points, documentation or offline verification support"
+      ],
+      "release_sha256": "7937c4d6ab4a1544e5d0c068de1e8de0263522493bff653edbadbd5407c08767"
+    }
+  ],
+  "original_machine_paths_included": false,
+  "results_included": false,
+  "credentials_included": false
+}
