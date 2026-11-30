@@ -72,16 +72,16 @@ The [`results/`](results/) directory contains the paper's final per-instance pre
 - [Results documentation](results/README.md) and [中文说明](results/README.zh-CN.md)
 - [Table data](results/tables/), [predictions](results/predictions/) and [cost records](results/costs/)
 
-Recompute and verify the reported tables offline using Python's standard library:
+Recompute and verify Tables 1 and 3-6 offline using Python's standard library:
 
 ```bash
 python results/evaluation/compute_metrics.py --check
 ```
 
-Regenerate the table CSVs from the saved per-instance records:
+Regenerate those five CSVs from the saved per-instance records:
 
 ```bash
 python results/evaluation/compute_metrics.py --write-tables
 ```
 
-These evaluation commands make no model calls and require no network access.
+These evaluation commands make no model calls and require no network access. The CSV for Table 2 provides the aggregate reported in the manuscript.

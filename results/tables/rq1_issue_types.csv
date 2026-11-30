@@ -1,0 +1,7 @@
+Issue type,Instances,Top-1 hit difference (FrugalLoc minus CoSIL)
+Exception,191,+11
+Missing state update,66,+3
+Unexpected output,265,-10
+Condition checks,20,+1
+Type or data shape,15,+1
+Other,92,+4
