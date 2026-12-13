@@ -1,11 +1,11 @@
 # FrugalLoc 论文结果
 
-本目录保存论文的六张实验表、最终逐实例预测、评价目标和逐实例成本汇总。
+本目录提供复现论文六张实验表所需的数据和脚本。
 
 | 论文表格 | 文件 |
 |---|---|
 | 表1：定位效果 | tables/rq1.csv |
-| 表2：各问题类型的 Top-1 命中数差异 | tables/rq1_issue_types.csv |
+| 表2：各问题类型的 Top-1 命中数差异 | [逐例问题类型](labels/rq1_issue_types.jsonl) 和 [统计脚本](evaluation/table2.py) |
 | 表3：定位成本、准确率和效率 | tables/rq2.csv |
 | 表4：阶段成本 | tables/rq2_stages.csv |
 | 表5：组件消融 | tables/rq3.csv |
@@ -17,7 +17,15 @@
 - settings.json：实验分组、评价口径和固定参考单价。
 - evaluation/compute_metrics.py：仅用Python标准库即可复算和校验。
 
-运行 `python evaluation/compute_metrics.py --check` 校验可由逐实例数据复算的五张表，包括消融降幅。运行 `python evaluation/compute_metrics.py --write-tables` 重新生成这五个 CSV。表 2 提供论文中的汇总数值。复算可离线完成。
+在 `results/` 目录运行 `python evaluation/compute_metrics.py --check` 校验表 1 和表 3 至表 6，包括消融降幅。运行 `python evaluation/compute_metrics.py --write-tables` 重新生成这五个 CSV 文件。
+
+在同一目录运行以下命令，即可离线复算表 2。
+
+```bash
+python evaluation/table2.py
+```
+
+脚本按查询生成阶段得到的问题类型分组，仅统计有函数级评价目标的实例。Lite 和 Verified 共有的实例只计一次，采用 Verified 的记录。每组输出实例数和函数级 Top-1 命中数之差（FrugalLoc 减去 CoSIL）。结果以 CSV 格式输出到终端，不改动已保存的表格。
 
 准确率、MAP和MRR使用0–1数值，ER为百分比，drop_pp为未四舍五入前计算的百分点降幅。预测先按首次出现去重，再截取前k名；AP@5的分母为全部相关目标数。文件级和函数级分别排除无评价目标的实例，各配置采用相同的评价分母。Java使用完整方法签名区分重载。
 

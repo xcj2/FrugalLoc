@@ -84,4 +84,10 @@ Regenerate those five CSVs from the saved per-instance records:
 python results/evaluation/compute_metrics.py --write-tables
 ```
 
-These evaluation commands make no model calls and require no network access. The CSV for Table 2 provides the aggregate reported in the manuscript.
+Print Table 2 from the [issue type labels](results/labels/rq1_issue_types.jsonl), RQ1 predictions and evaluation targets:
+
+```bash
+python results/evaluation/table2.py
+```
+
+All evaluation commands run offline without model calls.

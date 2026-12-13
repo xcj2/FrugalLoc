@@ -1,11 +1,11 @@
 # FrugalLoc paper results
 
-The six experimental tables, final per-instance predictions, evaluation targets, and per-instance cost totals.
+This directory contains the data and scripts for all six experimental tables.
 
 | Paper table | Data file |
 | --- | --- |
 | 1: Localization effectiveness | tables/rq1.csv |
-| 2: Top-1 hit differences by issue type | tables/rq1_issue_types.csv |
+| 2: Top-1 hit differences by issue type | [Issue types](labels/rq1_issue_types.jsonl) and [script](evaluation/table2.py) |
 | 3: Localization cost, accuracy and efficiency | tables/rq2.csv |
 | 4: Stage costs | tables/rq2_stages.csv |
 | 5: Component ablations | tables/rq3.csv |
@@ -22,7 +22,15 @@ python evaluation/compute_metrics.py --check
 python evaluation/compute_metrics.py --write-tables
 ```
 
-The first command checks the five tables computed from predictions and cost records, including the ablation decreases. The second regenerates those five CSV files. Table 2 is distributed as the aggregate shown in the manuscript. Running without options prints the recomputed metrics.
+The first command checks Tables 1 and 3–6, including the ablation decreases. The second regenerates those five CSV files. Running without options prints the recomputed metrics.
+
+To print Table 2 in CSV format, run the following command from `results/`.
+
+```bash
+python evaluation/table2.py
+```
+
+The script uses the issue types assigned during query generation. It includes only reports with function targets and uses the Verified record for reports shared with Lite. For each issue type, it counts distinct reports and subtracts CoSIL's function-level Top-1 hits from FrugalLoc's. The script writes to standard output and leaves the saved tables unchanged.
 
 Top-k accuracy, MAP and MRR are fractions in [0,1]. ER is a percentage. `_drop_pp` columns contain absolute percentage-point decreases calculated before rounding. Predictions are deduplicated by first occurrence before cutoff. AP@5 divides by all relevant targets. Targetless instances are excluded separately at each localization level; the remaining denominator is fixed across configurations. Complete Java signatures distinguish overloads.
 
