@@ -33,14 +33,49 @@ def accuracy(targets,predictions,level):
             'map5':ap/n,'mrr5':rr/n,'er_percent':Fraction(empty*100,n),'cases':cases}
 
 
+def usage_by_instance(path, predictions):
+    records = rows(ROOT / path)
+    usage = {row['instance_id']: row for row in records}
+    if len(records) != 50 or usage.keys() != predictions.keys():
+        raise ValueError(f'Expected 50 distinct cost records matching the predictions in {path}')
+    for row in records:
+        if row['seconds'] <= 0 or min(row['llm_input'], row['llm_output']) < 0:
+            raise ValueError(f'Invalid runtime or token count in {path}')
+    return usage
+
+
+def efficiency(usage, targets, predictions, price):
+    # Table 3 uses all reports with a function target, including misses.
+    metrics = accuracy(targets, predictions, 'function')
+    cases = [usage[case['instance_id']] for case in metrics['cases']]
+    hits = metrics['hits']['1']
+    seconds = sum(Fraction(str(row['seconds'])) for row in cases)
+    usd = sum(row[key] * Fraction(rate) for row in cases for key, rate in price.items()) / 1_000_000
+    return {'hits_per_dollar': hits / usd, 'hits_per_hour': 3600 * hits / seconds}
+
+
 def calculate():
     settings=load(ROOT/'settings.json')
     targets={d:{r['instance_id']:r for r in rows(ROOT/'targets'/f'{d}.jsonl')} for d in ['lite','verified','java']}
     values={};results=[];populations=[]
+    subsets = {}
     for group in settings['experiments']:
         raw=rows(ROOT/group['predictions']);pred={r['instance_id']:r for r in raw}
         if len(raw)!=len(pred) or len(raw)!=group['instances']:raise ValueError('Duplicate or missing instance')
         key=(group['rq'],group['dataset'],group['name'])
+        if key[0] in ('rq2', 'rq4'):
+            if subsets.setdefault(key[1], set(pred)) != pred.keys():
+                raise ValueError('Inconsistent subset: ' + str(key))
+        if key[0] == 'rq4':
+            usage = usage_by_instance(group['records'], pred)
+            stats = {
+                'mean_seconds': sum(Fraction(str(v['seconds'])) for v in usage.values()) / len(usage),
+                'mean_llm_tokens': Fraction(sum(v['llm_input'] + v['llm_output'] for v in usage.values()), len(usage)),
+            }
+            for k, v in stats.items():
+                values[(*key, k)] = v
+            results.append({'rq':'rq4_usage', 'dataset':key[1], 'model':group['model'],
+                            'n':len(usage), **{k:float(v) for k,v in stats.items()}})
         for level in group['levels']:
             metric=accuracy(targets[group['dataset']],pred,level)
             for name in METRICS+['er_percent']:values[(*key,level,name)]=metric[name]
@@ -49,12 +84,15 @@ def calculate():
             populations.append({'rq':key[0],'dataset':key[1],'name':key[2],'level':level,'n':metric['n']})
     price=settings['prices_usd_per_million_tokens']
     for group in settings['cost_experiments']:
-        records=rows(ROOT/group['records']);ds,name=group['dataset'],group['name']
-        if len(records)!=50 or len({r['instance_id'] for r in records})!=50:raise ValueError('Cost sample must contain 50 distinct instances')
+        ds,name=group['dataset'],group['name']
+        pred = {row['instance_id']: row for row in rows(ROOT / group['predictions'])}
+        usage = usage_by_instance(group['records'], pred)
+        records = list(usage.values())
         p=sum(r['llm_input'] for r in records);c=sum(r['llm_output'] for r in records);emb=sum(r['embedding_input'] for r in records)
         usd=(p*Fraction(price['llm_input'])+c*Fraction(price['llm_output'])+emb*Fraction(price['embedding_input']))/1_000_000
         stats={'mean_seconds':statistics.mean(r['seconds'] for r in records),'median_seconds':statistics.median(r['seconds'] for r in records),
                'llm_input_k':Fraction(p,50000),'llm_output_k':Fraction(c,50000),'embedding_input_k':Fraction(emb,50000),'total_usd':usd}
+        stats.update(efficiency(usage, targets[ds], pred, price))
         for k,v in stats.items():values[('rq2',ds,name,k)]=v
         for k in ['top1','top5']:values[('rq2',ds,name,k)]=values[('rq2',ds,name,'function',k)]
         results.append({'rq':'rq2_cost','dataset':ds,'method':name,'n':50,**{k:float(v) for k,v in stats.items()}})
@@ -85,9 +123,9 @@ def table_rows():
             entries.append(r)
     result['rq1.csv']=entries
     entries=[]
-    cost_columns={'top1':3,'top5':3,'mean_seconds':2,'median_seconds':2,'llm_input_k':2,'llm_output_k':2,'embedding_input_k':2,'total_usd':3}
+    cost_columns={'top1':3,'top5':3,'mean_seconds':2,'median_seconds':2,'llm_input_k':2,'llm_output_k':2,'embedding_input_k':2,'total_usd':3,'hits_per_dollar':2,'hits_per_hour':2}
     for ds in datasets:
-        for name in (['frugalloc','cosil','agentless_fl','locagent','orcaloca'] if ds!='java' else ['frugalloc','cosil','agentless_fl']):
+        for name in (['cosil','agentless_fl','locagent','orcaloca','frugalloc'] if ds!='java' else ['cosil','agentless_fl','frugalloc']):
             r={'Dataset':datasets[ds],'Method':methods[name]}
             for metric,n in cost_columns.items():r[metric]=formatted(('rq2',ds,name,metric),n)
             entries.append(r)
@@ -108,11 +146,15 @@ def table_rows():
             entries.append(r)
     result['rq3.csv']=entries
     entries=[]
+    models = {(g['dataset'], g['name']): g['model'] for g in load(ROOT/'settings.json')['experiments'] if g['rq']=='rq4'}
     for ds in ['lite','verified']:
-        for name,title in [('qwen','Qwen3.8-Flash'),('deepseek','DeepSeek-Flash'),('gpt','gpt-6.1-sol')]:
+        for name in ('qwen','deepseek','gpt'):
+            title = models[ds, name]
             r={'Dataset':datasets[ds],'Method':title}
             for level in ['file','function']:
                 for metric in METRICS:r[level+'_'+metric]=formatted(('rq4',ds,name,level,metric),3)
+            r['mean_seconds'] = formatted(('rq4',ds,name,'mean_seconds'),2)
+            r['mean_llm_tokens'] = formatted(('rq4',ds,name,'mean_llm_tokens'),0)
             entries.append(r)
     result['rq4.csv']=entries
     return result

@@ -362,7 +362,9 @@
       "levels": [
         "file",
         "function"
-      ]
+      ],
+      "model": "Qwen3.8-Flash",
+      "records": "costs/lite/frugalloc.jsonl"
     },
     {
       "rq": "rq4",
@@ -373,7 +375,9 @@
       "levels": [
         "file",
         "function"
-      ]
+      ],
+      "model": "Qwen3.8-Flash",
+      "records": "costs/verified/frugalloc.jsonl"
     },
     {
       "rq": "rq4",
@@ -384,7 +388,9 @@
       "levels": [
         "file",
         "function"
-      ]
+      ],
+      "model": "GPT-6.2-Sol",
+      "records": "costs/rq4/lite/gpt.jsonl"
     },
     {
       "rq": "rq4",
@@ -395,7 +401,9 @@
       "levels": [
         "file",
         "function"
-      ]
+      ],
+      "model": "GPT-6.2-Sol",
+      "records": "costs/rq4/verified/gpt.jsonl"
     },
     {
       "rq": "rq4",
@@ -406,7 +414,9 @@
       "levels": [
         "file",
         "function"
-      ]
+      ],
+      "model": "DeepSeek-Flash",
+      "records": "costs/rq4/lite/deepseek.jsonl"
     },
     {
       "rq": "rq4",
@@ -417,7 +427,9 @@
       "levels": [
         "file",
         "function"
-      ]
+      ],
+      "model": "DeepSeek-Flash",
+      "records": "costs/rq4/verified/deepseek.jsonl"
     }
   ],
   "cost_experiments": [

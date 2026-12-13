@@ -41,10 +41,10 @@
 {"instance_id":"sphinx-doc__sphinx-7462","seconds":82.0095059999876,"llm_input":18234,"llm_output":582,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.0023083714285714284}
 {"instance_id":"sphinx-doc__sphinx-7910","seconds":80.62692880000395,"llm_input":18205,"llm_output":556,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.0022950285714285713}
 {"instance_id":"sphinx-doc__sphinx-8459","seconds":92.95166749999771,"llm_input":19393,"llm_output":660,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.002470914285714286}
-{"instance_id":"sympy__sympy-11618","seconds":159.82473019999452,"llm_input":15065,"llm_output":405,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.0018779285714285714}
-{"instance_id":"sympy__sympy-12096","seconds":166.75529040002584,"llm_input":19057,"llm_output":598,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.0024086}
-{"instance_id":"sympy__sympy-13091","seconds":178.41266959997301,"llm_input":18002,"llm_output":479,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.0022421285714285715}
-{"instance_id":"sympy__sympy-16792","seconds":531.9821955999978,"llm_input":20372,"llm_output":630,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.0025712285714285716}
+{"instance_id":"sympy__sympy-11618","seconds":139.22446820000005,"llm_input":15496,"llm_output":537,"embedding_input":0,"time_kind":"pipeline_wall_clock","estimated_usd":0.0019781}
+{"instance_id":"sympy__sympy-12096","seconds":146.46544949999952,"llm_input":18278,"llm_output":501,"embedding_input":0,"time_kind":"pipeline_wall_clock","estimated_usd":0.0022821571428571427}
+{"instance_id":"sympy__sympy-13091","seconds":160.21178899999995,"llm_input":18095,"llm_output":501,"embedding_input":0,"time_kind":"pipeline_wall_clock","estimated_usd":0.0022612428571428572}
+{"instance_id":"sympy__sympy-16792","seconds":472.7775649,"llm_input":20566,"llm_output":592,"embedding_input":0,"time_kind":"pipeline_wall_clock","estimated_usd":0.0025787428571428573}
 {"instance_id":"sympy__sympy-19346","seconds":409.32724749996123,"llm_input":16327,"llm_output":572,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.0020865714285714285}
-{"instance_id":"sympy__sympy-20916","seconds":403.1194528000051,"llm_input":15030,"llm_output":631,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.0019611}
-{"instance_id":"sympy__sympy-23262","seconds":463.9333744000105,"llm_input":17914,"llm_output":533,"embedding_input":0,"time_kind":"component_aggregate","estimated_usd":0.0022529}
+{"instance_id":"sympy__sympy-20916","seconds":386.97844729999997,"llm_input":15084,"llm_output":564,"embedding_input":0,"time_kind":"pipeline_wall_clock","estimated_usd":0.0019414285714285714}
+{"instance_id":"sympy__sympy-23262","seconds":417.5778710000004,"llm_input":17854,"llm_output":601,"embedding_input":0,"time_kind":"pipeline_wall_clock","estimated_usd":0.0022722714285714285}

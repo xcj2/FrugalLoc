@@ -1,14 +1,14 @@
-Dataset,Method,top1,top5,mean_seconds,median_seconds,llm_input_k,llm_output_k,embedding_input_k,total_usd
-SWE-bench Lite,FrugalLoc,0.761,0.870,151.44,86.62,18.77,0.68,0,0.120
-SWE-bench Lite,CoSIL,0.674,0.826,283.99,287.10,320.02,9.98,0,2.021
-SWE-bench Lite,Agentless-FL,0.478,0.565,97.00,64.96,18.04,0.55,476.31,0.590
-SWE-bench Lite,LocAgent,0.043,0.565,464.23,203.06,476.97,2.30,0,2.770
-SWE-bench Lite,OrcaLoca,0.522,0.565,167.56,135.82,100.31,5.08,0,0.671
-SWE-bench Verified,FrugalLoc,0.870,0.870,118.57,89.65,18.70,0.70,0,0.120
-SWE-bench Verified,CoSIL,0.717,0.848,295.27,282.66,277.32,10.56,0,1.788
-SWE-bench Verified,Agentless-FL,0.587,0.609,75.88,67.41,16.50,0.56,290.18,0.395
-SWE-bench Verified,LocAgent,0.196,0.435,331.44,201.54,503.35,2.74,0,2.929
-SWE-bench Verified,OrcaLoca,0.565,0.630,151.70,118.11,94.47,4.63,0,0.629
-Multi-SWE-bench (Java),FrugalLoc,0.600,0.711,36.67,34.14,18.84,0.37,0,0.115
-Multi-SWE-bench (Java),CoSIL,0.533,0.733,252.50,249.35,428.58,11.71,0,2.675
-Multi-SWE-bench (Java),Agentless-FL,0.511,0.622,90.15,67.45,55.06,0.92,319.30,0.652
+Dataset,Method,top1,top5,mean_seconds,median_seconds,llm_input_k,llm_output_k,embedding_input_k,total_usd,hits_per_dollar,hits_per_hour
+SWE-bench Lite,CoSIL,0.674,0.826,283.99,287.10,320.02,9.98,0,2.021,17.53,8.76
+SWE-bench Lite,Agentless-FL,0.478,0.565,97.00,64.96,18.04,0.55,476.31,0.590,50.01,19.89
+SWE-bench Lite,LocAgent,0.043,0.565,464.23,203.06,476.97,2.30,0,2.770,0.78,0.39
+SWE-bench Lite,OrcaLoca,0.522,0.565,167.56,135.82,100.31,5.08,0,0.671,36.78,10.98
+SWE-bench Lite,FrugalLoc,0.761,0.870,147.76,86.62,18.72,0.64,0,0.119,319.20,20.15
+SWE-bench Verified,CoSIL,0.717,0.848,295.27,282.66,277.32,10.56,0,1.788,20.03,8.88
+SWE-bench Verified,Agentless-FL,0.587,0.609,75.88,67.41,16.50,0.56,290.18,0.395,77.55,28.51
+SWE-bench Verified,LocAgent,0.196,0.435,331.44,201.54,503.35,2.74,0,2.929,3.35,2.34
+SWE-bench Verified,OrcaLoca,0.565,0.630,151.70,118.11,94.47,4.63,0,0.629,45.72,13.79
+SWE-bench Verified,FrugalLoc,0.870,0.870,114.95,89.65,18.70,0.70,0,0.120,358.55,28.52
+Multi-SWE-bench (Java),CoSIL,0.533,0.733,252.50,249.35,428.58,11.71,0,2.675,9.97,7.63
+Multi-SWE-bench (Java),Agentless-FL,0.511,0.622,90.15,67.45,55.06,0.92,319.30,0.652,40.00,20.20
+Multi-SWE-bench (Java),FrugalLoc,0.600,0.711,36.67,34.14,18.84,0.37,0,0.115,259.87,58.68

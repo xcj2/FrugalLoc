@@ -6,14 +6,14 @@
 |---|---|
 | 表1：定位效果 | tables/rq1.csv |
 | 表2：各问题类型的 Top-1 命中数差异 | tables/rq1_issue_types.csv |
-| 表3：成本及对应子集准确率 | tables/rq2.csv |
+| 表3：定位成本、准确率和效率 | tables/rq2.csv |
 | 表4：阶段成本 | tables/rq2_stages.csv |
 | 表5：组件消融 | tables/rq3.csv |
-| 表6：跨模型定位效果 | tables/rq4.csv |
+| 表6：不同模型下的定位准确率、耗时和 token 消耗 | tables/rq4.csv |
 
 - predictions：表格对应的逐实例文件和函数排名。
 - targets：统一评价目标。
-- costs：对应实例的时间、输入输出token及估算美元费用。
+- costs：对应实例的耗时和输入输出 token 数，RQ2 另含估算费用。
 - settings.json：实验分组、评价口径和固定参考单价。
 - evaluation/compute_metrics.py：仅用Python标准库即可复算和校验。
 
@@ -21,4 +21,6 @@
 
 准确率、MAP和MRR使用0–1数值，ER为百分比，drop_pp为未四舍五入前计算的百分点降幅。预测先按首次出现去重，再截取前k名；AP@5的分母为全部相关目标数。文件级和函数级分别排除无评价目标的实例，各配置采用相同的评价分母。Java使用完整方法签名区分重载。
 
-时间单位为秒，token的_k列为平均每例千token，表 4 为每例原始 token 数的平均值。total_usd为50例的估算美元总费用。Python FrugalLoc时间为阶段及流程开销汇总，Java为实测完整流程时间；成本使用记录完整的已完成尝试，并计入这些尝试内的重试。表6的Qwen预测与RQ1对应固定子集的预测逐例一致。
+表 6 和表 3 在两个 Python 数据集上分别使用相同的 50 例。Qwen 与表 3 中的 FrugalLoc 共用函数排名和成本记录，DeepSeek 和 GPT 的用量记录位于 `costs/rq4/`。耗时单位为秒，time_kind 标明采用全流程实测耗时或各阶段耗时与流程开销之和。表 3 的 _k 列以千 token 为单位，表 4 和表 6 使用平均每例的实际 token 数。表 6 统计大语言模型输入和输出 token 之和。
+
+表 3 的耗时和 token 统计覆盖每个子集的全部 50 例，total_usd 为这 50 例的估算 API 总费用。Hits per Dollar 和 Hits per Hour 仅统计有函数级目标的实例（Lite 和 Verified 各 46 例，Java 45 例）。将函数级 Top-1 命中数分别除以这些实例的总费用（美元）和总耗时（小时），分母包括未命中的实例。计算时使用未舍入的数值。
