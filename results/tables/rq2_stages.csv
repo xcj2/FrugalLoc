@@ -1,4 +1,4 @@
 Dataset,Method,mean_seconds,mean_llm_tokens
 SWE-bench Lite,File-level localization,117.24,4830.78
 SWE-bench Lite,Function-level localization,20.66,8635.98
-SWE-bench Lite,Multimodal Bug Reranking,9.82,5893.46
+SWE-bench Lite,Multimodal Function Reranking,9.82,5893.46

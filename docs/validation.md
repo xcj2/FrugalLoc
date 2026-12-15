@@ -1,6 +1,6 @@
 # Validation
 
-The preparation was checked offline on Windows with Python 3.13.5 and the dependency versions pinned in `pyproject.toml`.
+The original package was checked offline on Windows with Python 3.13.5 and the dependency versions pinned in `pyproject.toml`.
 
 | Check | Outcome |
 |---|---|
@@ -14,6 +14,8 @@ The preparation was checked offline on Windows with Python 3.13.5 and the depend
 | Installed frozen-input CLI | Actual saved GPT input export and replay dry run passed |
 | Python syntax | All 87 shipped Python modules parse successfully |
 
+The current release also tests GPT-6.2-Sol non-streaming requests and response accounting. All 13 offline tests passed. The six model and subset plans each include 50 reports. The dated report below describes the original package checks, including the earlier GPT-6.1-Sol compatibility test. For Table 7 use the [current model instructions](reproduction.md#model-configurations).
+
 No new model request or accuracy experiment was performed during these checks. The installed dry runs verify packaging and request preparation; they do not establish end-to-end provider availability or reproduce stochastic model outputs. Linux and macOS execution have not been tested.
 
-`validation_report.json` records the checks and versions. `provenance/source_manifest.json` records source attribution and hashes; `MANIFEST.sha256` covers the delivered files. Set `FRUGALLOC_OFFLINE=1` when repeating the offline tests.
+`validation_report.json` records the checks and versions. `provenance/source_manifest.json` records source attribution and hashes; `MANIFEST.sha256` covers the tracked source, documentation and result files except the manifest itself. Set `FRUGALLOC_OFFLINE=1` when repeating the offline tests.

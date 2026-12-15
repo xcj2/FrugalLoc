@@ -158,7 +158,7 @@ def checked_inputs(root,model):
     return manifest
 
 def replay_review(args):
-    from .pipeline.model_profiles import resolve_profile,request_parameters
+    from .pipeline.model_profiles import resolve_profile,wrap_create
     profile=resolve_profile(args.model,args.model_profile)
     manifest=checked_inputs(args.inputs,args.model)
     if Path(args.output).exists():raise FileExistsError('Use a new output directory')
@@ -178,12 +178,12 @@ def replay_review(args):
         for job in manifest['jobs']:
             folder=output/'instances'/job['job_key'];folder.mkdir(parents=True)
             tracker=Tracker(Ledger(folder/'requests.jsonl',{'instance_id':job['instance_id'],'stage':'multimodal'}))
-            create=tracker.wrap(type(client.chat.completions).create)
+            create=wrap_create(tracker.wrap(type(client.chat.completions).create),profile)
             content=[{'type':'text','text':(args.inputs/job['prompt']).read_text(encoding='utf-8')}]
             content += [{'type':'image_url','image_url':{'url':'data:image/png;base64,'+base64.b64encode((args.inputs/p).read_bytes()).decode('ascii'),'detail':'high'}} for p in job['images']]
-            kwargs=request_parameters({'model':args.model,'messages':[{'role':'system','content':(args.inputs/job['system']).read_text(encoding='utf-8')},{'role':'user','content':content}],
+            kwargs={'model':args.model,'messages':[{'role':'system','content':(args.inputs/job['system']).read_text(encoding='utf-8')},{'role':'user','content':content}],
                 'temperature':0,'max_completion_tokens':job['max_completion_tokens'],'extra_body':{'enable_thinking':False},'response_format':{'type':'json_object'},
-                'stream':True,'stream_options':{'include_usage':True}},profile)
+                'stream':True,'stream_options':{'include_usage':True}}
             start=time.perf_counter();parts=[];usage=None
             try:
                 stream=create(client.chat.completions,**kwargs)

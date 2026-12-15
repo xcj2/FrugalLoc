@@ -1,6 +1,6 @@
 # FrugalLoc
 
-FrugalLoc retrieves suspicious files and functions and applies multimodal bug reranking to highlighted source-code images and function relations.
+FrugalLoc retrieves suspicious files and functions and applies multimodal function reranking to highlighted source-code images and function relations.
 
 ## Installation
 
@@ -38,21 +38,27 @@ python -m frugalloc ablation --dataset data/lite.jsonl --variant without-functio
 python -m frugalloc ablation --dataset data/lite.jsonl --variant without-multimodal --output runs/no_multimodal
 ```
 
-These commands print plans. Add `--execute` to start inference. `without-file` searches all repository functions and removes the file-derived scope, file-local fusion and file prior. `without-function-reranking` builds the same function cards locally and passes fusion Top-10 to multimodal bug reranking, without a function-reranking model call or its rationale. `without-multimodal` returns the function-reranking output directly.
+These commands print plans. Add `--execute` to start inference. `without-file` searches all repository functions and removes the file-derived scope, file-local fusion and file prior. `without-function-reranking` builds the same function cards locally and passes fusion Top-10 to multimodal function reranking, without a function-reranking model call or its rationale. `without-multimodal` returns the function-reranking output directly.
 
 ## Model configurations and RQ4
 
 | Model | Profile | Request configuration |
 |---|---|---|
 | qwen3.8-flash | qwen | Thinking disabled |
-| gpt-6.1-sol | gpt-low | Reasoning effort `low`; unsupported sampling fields omitted |
+| gpt-6.2-sol | gpt-low | Low reasoning effort, non-streaming responses |
 | deepseek-flash | deepseek-disabled | Thinking disabled through the provider's `thinking` field |
 
-The profile follows `--model` automatically. Main-pipeline commands accept these models. RQ4 also supports replaying saved, model-specific upstream inputs:
+The profile follows `--model` automatically. Main-pipeline commands accept these models. For RQ4, run each model on the same Lite and Verified reports as RQ2. Use the instance IDs from the [cost records](results/costs/) to select the original benchmark rows. For example, after preparing the Lite subset, use the following command for the **full pipeline**.
 
 ```bash
-python -m frugalloc freeze-review --source runs/gpt_pipeline --model gpt-6.1-sol --output inputs/gpt
-python -m frugalloc rq4 --inputs inputs/gpt --model gpt-6.1-sol --output runs/gpt_review
+python -m frugalloc run --dataset data/lite50.jsonl --model gpt-6.2-sol --output runs/gpt_pipeline
+```
+
+The optional commands below replay only the final stage using saved inputs from the same model. Use the full pipeline for file rankings and total runtime.
+
+```bash
+python -m frugalloc freeze-review --source runs/gpt_pipeline --model gpt-6.2-sol --output inputs/gpt
+python -m frugalloc rq4 --inputs inputs/gpt --model gpt-6.2-sol --output runs/gpt_review
 ```
 
 `freeze-review` copies the actual prompt and already-compressed images into a self-contained, checksummed bundle. `rq4` validates it and prints a plan; add `--execute` to send requests. Frozen inputs must belong to the same upstream model. The bundle contains no evaluation targets. Existing prepared review manifests and saved RQ4 plans are also supported. See [reproduction.md](docs/reproduction.md).
@@ -72,13 +78,13 @@ The [`results/`](results/) directory contains the paper's final per-instance pre
 - [Results documentation](results/README.md) and [中文说明](results/README.zh-CN.md)
 - [Table data](results/tables/), [predictions](results/predictions/) and [cost records](results/costs/)
 
-Recompute and verify Tables 1 and 3-6 offline using Python's standard library:
+Recompute and verify Tables 1 and 3–7 offline using Python's standard library:
 
 ```bash
 python results/evaluation/compute_metrics.py --check
 ```
 
-Regenerate those five CSVs from the saved per-instance records:
+Regenerate those six CSVs from the saved per-instance records:
 
 ```bash
 python results/evaluation/compute_metrics.py --write-tables
@@ -88,6 +94,13 @@ Print Table 2 from the [issue type labels](results/labels/rq1_issue_types.jsonl)
 
 ```bash
 python results/evaluation/table2.py
+```
+
+Generate the data series for Figures 5 and 6 from the [sensitivity experiments](results/sensitivity/).
+
+```bash
+python results/evaluation/sensitivity.py --figure 5
+python results/evaluation/sensitivity.py --figure 6
 ```
 
 All evaluation commands run offline without model calls.

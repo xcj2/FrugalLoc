@@ -15,7 +15,7 @@
   ],
   "model_profiles": {
     "qwen3.8-flash": "qwen",
-    "gpt-6.1-sol": "gpt-low",
+    "gpt-6.2-sol": "gpt-low",
     "deepseek-flash": "deepseek-disabled"
   },
   "method_parameters": "configs/paper.json",

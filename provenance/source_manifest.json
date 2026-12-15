@@ -8,7 +8,7 @@
       "packaging_changes": [
         "public namespace, portable entry points, documentation or offline verification support"
       ],
-      "release_sha256": "812a08b95c957c7c71997d336a4fb17abe34e5f1779e6a6e633de841c4b5cda8"
+      "release_sha256": "2106df7844222aa552886e9554c93038bdbd82da3237579920b1b354312be60e"
     },
     {
       "path": "src/frugalloc/__main__.py",
@@ -655,7 +655,7 @@
       "packaging_changes": [
         "public namespace, portable entry points, documentation or offline verification support"
       ],
-      "release_sha256": "c139df7a5e53c764085a6785b1a45b6dcaf321e3edde451bf4c45ac5105f5bc3"
+      "release_sha256": "1edf9dc67af354c6ec4d9f8ffb412a084837157bca3c6a67bb5641ac2d527493"
     },
     {
       "path": "src/frugalloc/pipeline/prepare_java_static.py",
@@ -757,7 +757,7 @@
       "packaging_changes": [
         "public namespace, portable entry points, documentation or offline verification support"
       ],
-      "release_sha256": "00618fe73911fbae9e70aebeff8078ec8cdeecaf33d45e1f5eddf607fae6cecc"
+      "release_sha256": "01d1cbca15b9d3f18a999d588c80ffb732169b946fefd2487b9f39a59d368613"
     },
     {
       "path": "tests/test_alignment.py",
@@ -776,7 +776,7 @@
       "packaging_changes": [
         "public namespace, portable entry points, documentation or offline verification support"
       ],
-      "release_sha256": "01b4f2f20c33c3bb111504ec1ba11213a43d416ebc07d82cb43340b8f29756e6"
+      "release_sha256": "77aa24664184acda13c484563cc8b8005e52964cf832b737404c3ba39b6a32c1"
     },
     {
       "path": "tests/test_offline.py",

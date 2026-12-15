@@ -105,6 +105,30 @@ def calculate():
     return values,results,populations
 
 
+def source_token_rows(datasets):
+    """Aggregate paired estimates separately from provider-reported usage."""
+    import csv
+    with (ROOT/'costs/rq2_code_tokens.csv').open(encoding='utf8', newline='') as f:
+        pairs = list(csv.DictReader(f))
+    if {p['dataset'] for p in pairs} != set(datasets):
+        raise ValueError('Unexpected source comparison datasets')
+    output = []
+    for ds, label in datasets.items():
+        group = [p for p in pairs if p['dataset'] == ds]
+        ids = {r['instance_id'] for r in rows(ROOT/'costs'/ds/'frugalloc.jsonl')}
+        if len(group) != 50 or len(ids) != 50 or {p['instance_id'] for p in group} != ids:
+            raise ValueError(f'Source comparison must cover each RQ2 report once in {ds}')
+        counts = [(int(p['annotated_text_tokens']), int(p['code_image_tokens'])) for p in group]
+        if any(min(pair) <= 0 for pair in counts):
+            raise ValueError(f'Missing source token estimate in {ds}')
+        text, image = map(sum, zip(*counts))
+        output.append(dict(Dataset=label,
+                           mean_annotated_text_tokens=displayed(Fraction(text, len(group)), 2),
+                           mean_code_image_tokens=displayed(Fraction(image, len(group)), 2),
+                           reduction_percent=displayed(Fraction(100 * (text - image), text), 2)))
+    return output
+
+
 def table_rows():
     values,_,_=calculate()
     datasets={'lite':'SWE-bench Lite','verified':'SWE-bench Verified','java':'Multi-SWE-bench (Java)'}
@@ -133,9 +157,10 @@ def table_rows():
     result['rq2_stages.csv']=[{'Dataset':datasets['lite'],'Method':title,
         'mean_seconds':formatted(('rq2_stages','lite',name,'mean_seconds'),2),
         'mean_llm_tokens':formatted(('rq2_stages','lite',name,'mean_llm_tokens'),2)}
-        for name,title in [('file','File-level localization'),('function','Function-level localization'),('codegraph','Multimodal Bug Reranking')]]
+        for name,title in [('file','File-level localization'),('function','Function-level localization'),('codegraph','Multimodal Function Reranking')]]
     entries=[]
-    variants=[('complete','Complete method'),('without_file','w/o File-level localization'),('without_function_text','w/o Function reranking'),('without_codegraph','w/o Multimodal Bug Reranking')]
+    result['rq2_code_tokens.csv']=source_token_rows(datasets)
+    variants=[('complete','Complete method'),('without_file','w/o File-level localization'),('without_function_text','w/o Function reranking'),('without_codegraph','w/o Multimodal Function Reranking')]
     for ds in ['lite','verified']:
         for name,title in variants:
             r={'Dataset':datasets[ds],'Method':title}

@@ -31,14 +31,23 @@ The first command is a dry run. The other commands perform inference. An existin
 
 ## Model configurations
 
-`--model qwen3.8-flash`, `--model gpt-6.1-sol` and `--model deepseek-flash` select the corresponding request profile. Set the provider-specific API base and key through the environment. Main-pipeline commands apply the profile to every model stage. Optional `--model-profile` must match the selected model.
+`--model qwen3.8-flash`, `--model gpt-6.2-sol` and `--model deepseek-flash` select the corresponding request profile. Set the provider-specific API base and key through the environment. Main-pipeline commands apply the profile to every model stage. Optional `--model-profile` must match the selected model.
 
-To replay the exact current review inputs after a model-specific complete run:
+For Table 7, select the 50 original benchmark rows per subset using the instance IDs in [Lite](../results/costs/lite/frugalloc.jsonl) and [Verified](../results/costs/verified/frugalloc.jsonl). The cost records contain the IDs, not the issue reports. Prepare the corresponding repository snapshots first. Run the full pipeline separately for each model, changing the provider credentials and output directories as needed. GPT-6.2-Sol uses low reasoning effort and non-streaming responses.
 
 ```bash
-python -m frugalloc freeze-review --source runs/gpt_pipeline --model gpt-6.1-sol --output inputs/gpt
-python -m frugalloc rq4 --inputs inputs/gpt --model gpt-6.1-sol --output runs/gpt_review
-python -m frugalloc rq4 --inputs inputs/gpt --model gpt-6.1-sol --output runs/gpt_review --execute
+python -m frugalloc run --dataset data/lite50.jsonl --model gpt-6.2-sol --output runs/gpt_pipeline
+python -m frugalloc run --dataset data/verified50.jsonl --dataset-name SWE-bench/SWE-bench_Verified --model gpt-6.2-sol --output runs/gpt_verified
+```
+
+### Optional final-stage replay
+
+The following commands reuse the model-specific inputs. This measures only the final stage.
+
+```bash
+python -m frugalloc freeze-review --source runs/gpt_pipeline --model gpt-6.2-sol --output inputs/gpt
+python -m frugalloc rq4 --inputs inputs/gpt --model gpt-6.2-sol --output runs/gpt_review
+python -m frugalloc rq4 --inputs inputs/gpt --model gpt-6.2-sol --output runs/gpt_review --execute
 ```
 
 The first command copies and hashes inputs; the second validates them and prints a plan. The final command sends one request per input, without automatic generation retries or outcome-based selection. Frozen inputs must use the same upstream model as the replay request. Use separate input/output directories for the Lite and Verified cohorts, or a saved cohort-aware RQ4 plan.

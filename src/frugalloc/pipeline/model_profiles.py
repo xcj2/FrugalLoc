@@ -1,7 +1,8 @@
 """Wire parameters used by the paper configurations; no retry or prompt changes."""
 from copy import deepcopy
+from types import SimpleNamespace
 
-MODELS={'qwen':'qwen3.8-flash','gpt-low':'gpt-6.1-sol','deepseek-disabled':'deepseek-flash'}
+MODELS={'qwen':'qwen3.8-flash','gpt-low':'gpt-6.2-sol','deepseek-disabled':'deepseek-flash'}
 def resolve_profile(model,profile=None):
     if profile is None:
         profile=next((k for k,v in MODELS.items() if v==model),None)
@@ -29,7 +30,40 @@ def request_parameters(kwargs,profile):
         result.pop('reasoning_effort',None)
     return result
 
-def wrap_create(create,profile):
-    def wrapped(resource,*args,**kwargs):
-        return create(resource,*args,**request_parameters(kwargs,profile))
+class BufferedCompletion:
+    """Expose a finished non-streaming response to the existing chunk readers."""
+
+    def __init__(self, response):
+        self.chunk = SimpleNamespace(
+            choices=[SimpleNamespace(delta=choice.message, finish_reason=choice.finish_reason)
+                     for choice in response.choices],
+            usage=response.usage,
+            model=response.model,
+        )
+
+    def __iter__(self):
+        return iter((self.chunk,))
+
+    def close(self):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, traceback):
+        self.close()
+
+
+def wrap_create(create, profile):
+    def wrapped(resource, *args, **kwargs):
+        parameters = request_parameters(kwargs, profile)
+        if profile != 'gpt-low':
+            return create(resource, *args, **parameters)
+
+        expects_chunks = parameters.get('stream') is True
+        parameters['stream'] = False
+        parameters.pop('stream_options', None)
+        response = create(resource, *args, **parameters)
+        return BufferedCompletion(response) if expects_chunks else response
+
     return wrapped

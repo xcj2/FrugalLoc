@@ -8,6 +8,6 @@ The new experiment commands expose the existing no-file, no-function-reranking a
 
 The existing engine modules and primary Python image transformation/request functions are preserved. Changes to paths, imports, package naming and orchestration are recorded separately from method kernels. Internal engine filenames retain their original names for attribution.
 
-The code and paper results are separate: the [results directory](https://github.com/xcj2/FrugalLoc/tree/main/results) contains the released predictions, targets, costs and metric reproduction. This source update does not alter those artifacts. Raw execution histories, private caches, datasets, baseline implementations and credentials are not included.
+The code and paper results are separate: the [results directory](https://github.com/xcj2/FrugalLoc/tree/main/results) contains the released predictions, targets, costs and metric reproduction. The results also include paired source token estimates and the retrieval sensitivity data. Raw execution histories, private caches, datasets, baseline implementations and credentials are not included.
 
 The author has not assigned a code license in this preparation. Author/citation metadata can be added before public release. No DOI or license grant is invented here.

@@ -4,8 +4,10 @@
 |---|---|---|
 | RQ1 localization | `python -m frugalloc run` | `final_predictions.jsonl` with ranked file/function labels |
 | RQ2 cost | The same runner and `python -m frugalloc summarize` | Per-stage runtime, request usage and instance summaries |
+| RQ2 source representation | python results/evaluation/compute_metrics.py --check | Paired token estimates and Table 5 |
+| RQ3 parameter sensitivity | python results/evaluation/sensitivity.py | Data series for Figures 5 and 6 |
 | RQ3 component contribution | `python -m frugalloc ablation --variant ...` | Variant-specific final predictions |
-| RQ4 cross-model localization | Model-specific main pipeline, or `freeze-review` followed by `rq4` | Final function predictions and available saved file rankings |
+| RQ4 cross-model localization | Model-specific main pipeline | File and function predictions, runtime and token counts |
 
 The published [results directory](https://github.com/xcj2/FrugalLoc/tree/main/results) is the source for the paper's saved predictions, exact fixed instance sets, evaluation targets and displayed table values. Its evaluation script recomputes the reported metrics without model calls. This code package provides runnable method entry points; a new model execution produces new predictions and does not overwrite the saved paper results.
 

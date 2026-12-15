@@ -10,11 +10,28 @@ from frugalloc.pipeline.model_profiles import request_parameters,resolve_profile
 from frugalloc.review_experiments import freeze_review,checked_inputs,replay_review
 
 class ExperimentChecks(unittest.TestCase):
+    def test_gpt_non_streaming_transport_preserves_text_and_usage(self):
+        from frugalloc.pipeline.model_profiles import wrap_create
+        response = SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content="answer"), finish_reason="stop")],
+            model="gpt-6.2-sol", usage=SimpleNamespace(total_tokens=123))
+        def create(resource, **params):
+            self.assertIs(params["stream"], False)
+            self.assertNotIn("stream_options", params)
+            self.assertEqual(params["reasoning_effort"], "low")
+            return response
+        call = wrap_create(create, "gpt-low")
+        with call(None, model=response.model, stream=True, stream_options={"include_usage": True}) as stream:
+            chunk, = stream
+            self.assertEqual(chunk.choices[0].delta.content, "answer")
+            self.assertIs(chunk.usage, response.usage)
+        self.assertIs(call(None, model=response.model, stream=False), response)
+
     def test_paper_model_wire_parameters(self):
         original={'model':'qwen3.8-flash','temperature':0,'max_completion_tokens':1280,
             'extra_body':{'enable_thinking':False,'thinking_budget':0},'messages':[{'role':'user','content':'unchanged'}]}
         self.assertEqual(request_parameters(original,'qwen'),original)
-        gpt=request_parameters(dict(original,model='gpt-6.1-sol'),'gpt-low')
+        gpt=request_parameters(dict(original,model='gpt-6.2-sol'),'gpt-low')
         self.assertEqual(gpt['messages'],original['messages']);self.assertEqual(gpt['reasoning_effort'],'low')
         self.assertEqual(gpt['max_completion_tokens'],4096)
         self.assertNotIn('temperature',gpt);self.assertNotIn('extra_body',gpt)
@@ -23,7 +40,7 @@ class ExperimentChecks(unittest.TestCase):
         self.assertEqual(ds['extra_body'],{'thinking':{'type':'disabled'}})
         self.assertNotIn('max_completion_tokens',ds)
         self.assertEqual(original['extra_body'],{'enable_thinking':False,'thinking_budget':0})
-        with self.assertRaises(ValueError):resolve_profile('gpt-6.1-sol','qwen')
+        with self.assertRaises(ValueError):resolve_profile('gpt-6.2-sol','qwen')
 
     def args(self,variant='complete',language='python'):
         import runner
@@ -64,19 +81,19 @@ class ExperimentChecks(unittest.TestCase):
             ids=[f'F{k:02d}' for k in range(1,11)]
             reference=source/'result.json';reference.write_text(json.dumps({'ranked_candidate_ids':list(reversed(ids)),
                 'ranked_function_labels':['function-'+x for x in reversed(ids)]}),encoding='utf-8')
-            (source/'plan.json').write_text(json.dumps({'model':'gpt-6.1-sol','jobs':[{'instance_id':'example__test-1','cohort':'lite',
+            (source/'plan.json').write_text(json.dumps({'model':'gpt-6.2-sol','jobs':[{'instance_id':'example__test-1','cohort':'lite',
                 'prompt_file':str(prompt),'images':[str(image)],'reference':str(reference)}]}),encoding='utf-8')
-            output=root/'frozen';summary=freeze_review(source,output,'gpt-6.1-sol')
+            output=root/'frozen';summary=freeze_review(source,output,'gpt-6.2-sol')
             self.assertEqual(summary['model_calls'],0)
-            frozen=checked_inputs(output,'gpt-6.1-sol');j=frozen['jobs'][0]
+            frozen=checked_inputs(output,'gpt-6.2-sol');j=frozen['jobs'][0]
             self.assertEqual((output/j['prompt']).read_bytes(),prompt.read_bytes())
             self.assertEqual((output/j['images'][0]).read_bytes(),image.read_bytes())
             self.assertEqual(j['function_labels']['F01'],'function-F01')
-            args=SimpleNamespace(inputs=output,output=root/'new',model='gpt-6.1-sol',model_profile=None,api_base=None,execute=False)
+            args=SimpleNamespace(inputs=output,output=root/'new',model='gpt-6.2-sol',model_profile=None,api_base=None,execute=False)
             self.assertTrue(replay_review(args)['dry_run']);self.assertFalse(args.output.exists())
             with self.assertRaises(ValueError):checked_inputs(output,'deepseek-flash')
             (output/j['images'][0]).write_bytes(b'changed')
-            with self.assertRaises(ValueError):checked_inputs(output,'gpt-6.1-sol')
+            with self.assertRaises(ValueError):checked_inputs(output,'gpt-6.2-sol')
 
     def test_offline_guard_precedes_any_replay_client(self):
         with patch('frugalloc.review_experiments.checked_inputs',return_value={'jobs':[]}):
