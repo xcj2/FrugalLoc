@@ -14,6 +14,8 @@ This directory contains the data and scripts for all seven experimental tables a
 
 `predictions/` contains ranked files and functions. `targets/` contains evaluation targets. `costs/` contains matching per-instance runtimes, input/output token counts and estimated USD costs. `settings.json` identifies each experiment group and defines the evaluation rules and reference prices. RQ4 uses the same 50 reports per Python benchmark as RQ2. The Qwen configuration shares the RQ2 FrugalLoc function rankings and cost records. DeepSeek and GPT usage records are under `costs/rq4/`.
 
+Tables 1 and 3 use the same [LocAgent line-mapping correction](locagent_correction/README.md).
+
 ## Reproduce the tables
 
 Python's standard library is sufficient. No model calls or network access are required.
