@@ -96,7 +96,7 @@ Print Table 2 from the [issue type labels](results/labels/rq1_issue_types.jsonl)
 python results/evaluation/table2.py
 ```
 
-Generate the data series for Figures 5 and 6 from the [sensitivity experiments](results/sensitivity/).
+Reproduce Figure 5 and both panels of Figure 6 from the [sensitivity experiments](results/sensitivity/).
 
 ```bash
 python results/evaluation/sensitivity.py --figure 5

@@ -106,26 +106,37 @@ def calculate():
 
 
 def source_token_rows(datasets):
-    """Aggregate paired estimates separately from provider-reported usage."""
+    """Table 5: paired final reranking requests, including the shared graph."""
     import csv
-    with (ROOT/'costs/rq2_code_tokens.csv').open(encoding='utf8', newline='') as f:
+    with (ROOT / 'costs/rq2_code_tokens.csv').open(encoding='utf8', newline='') as f:
         pairs = list(csv.DictReader(f))
-    if {p['dataset'] for p in pairs} != set(datasets):
-        raise ValueError('Unexpected source comparison datasets')
+    text = rows(ROOT / 'predictions/rq2_text.jsonl')
+    for records in (pairs, text):
+        if {r['dataset'] for r in records} != set(datasets):
+            raise ValueError('Unexpected comparison datasets')
     output = []
     for ds, label in datasets.items():
-        group = [p for p in pairs if p['dataset'] == ds]
-        ids = {r['instance_id'] for r in rows(ROOT/'costs'/ds/'frugalloc.jsonl')}
-        if len(group) != 50 or len(ids) != 50 or {p['instance_id'] for p in group} != ids:
-            raise ValueError(f'Source comparison must cover each RQ2 report once in {ds}')
-        counts = [(int(p['annotated_text_tokens']), int(p['code_image_tokens'])) for p in group]
-        if any(min(pair) <= 0 for pair in counts):
-            raise ValueError(f'Missing source token estimate in {ds}')
-        text, image = map(sum, zip(*counts))
-        output.append(dict(Dataset=label,
-                           mean_annotated_text_tokens=displayed(Fraction(text, len(group)), 2),
-                           mean_code_image_tokens=displayed(Fraction(image, len(group)), 2),
-                           reduction_percent=displayed(Fraction(100 * (text - image), text), 2)))
+        group = [r for r in pairs if r['dataset'] == ds]
+        targets = {r['instance_id']: r for r in rows(ROOT / 'targets' / (ds + '.jsonl'))}
+        ids = {r['instance_id'] for r in rows(ROOT / 'costs' / ds / 'frugalloc.jsonl')}
+        if len(ids) != 50 or len(group) != 50 or {r['instance_id'] for r in group} != ids:
+            raise ValueError(f'Expected 50 paired reports in {ds}')
+        totals = {}
+        for mode, records in [('text', [r for r in text if r['dataset'] == ds]),
+                              ('image', rows(ROOT / 'predictions/rq2' / ds / 'frugalloc.jsonl'))]:
+            predictions = {r['instance_id']: r for r in records}
+            if len(records) != len(ids) or set(predictions) != ids:
+                raise ValueError(f'Unpaired {mode} predictions in {ds}')
+            metrics = accuracy(targets, predictions, 'function')
+            counts = [int(r[f'{mode}_{part}']) for r in group for part in ('input', 'output')]
+            if min(counts) <= 0:
+                raise ValueError(f'Missing {mode} token counts in {ds}')
+            totals[mode] = sum(counts)
+            reduction = Fraction(100 * (totals['text'] - totals[mode]), totals['text'])
+            output.append(dict(Dataset=label, Input=mode.title(),
+                               **{k: displayed(metrics[k], 3) for k in ('top1', 'top3', 'top5')},
+                               mean_total_tokens=displayed(Fraction(totals[mode], len(ids)), 2),
+                               reduction_percent=displayed(reduction, 2) if mode == 'image' else ''))
     return output
 
 
@@ -198,7 +209,7 @@ def check_tables():
         if actual!=expected:raise ValueError('Table differs from per-instance data: '+name)
         for r in expected:
             for k,v in r.items():
-                if k in ['Dataset','Method'] or not v:continue
+                if k in ['Dataset','Method','Input'] or not v:continue
                 if k.endswith('_drop_pp'):decreases+=1
                 else:numeric+=1
     return {'numeric_cells':numeric,'ablation_decreases':decreases}

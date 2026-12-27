@@ -34,4 +34,4 @@ RQ4 在 Lite 和 Verified 上分别使用与 RQ2 相同的 50 份报告。用各
 
 `freeze-review`可以把已有复核输入中的提示、图像和函数身份映射导出为独立输入包。`rq4`逐项验证后复核，不重新生成上游结果，也不重新压缩已有图像。输入包必须对应同一个上游模型。命令和格式见`docs/reproduction.md`。
 
-源码中不包含历史实验日志、失败调度器、其他基线或真实密钥。论文对应的结果单独保存在仓库`results/`目录。[结果说明](results/README.zh-CN.md)提供表 1 至表 7 的复算方法和图 5、图 6 的曲线生成命令。离线验证范围见`docs/validation.md`和`validation_report.json`。
+源码中不包含历史实验日志、失败调度器、其他基线或真实密钥。论文对应的结果单独保存在仓库`results/`目录。[结果说明](results/README.zh-CN.md)提供表 1 至表 7 的复算方法和图 5、图 6 的数据生成命令。离线验证范围见`docs/validation.md`和`validation_report.json`。

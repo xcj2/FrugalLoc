@@ -4,8 +4,8 @@
 |---|---|---|
 | RQ1 localization | `python -m frugalloc run` | `final_predictions.jsonl` with ranked file/function labels |
 | RQ2 cost | The same runner and `python -m frugalloc summarize` | Per-stage runtime, request usage and instance summaries |
-| RQ2 source representation | python results/evaluation/compute_metrics.py --check | Paired token estimates and Table 5 |
-| RQ3 parameter sensitivity | python results/evaluation/sensitivity.py | Data series for Figures 5 and 6 |
+| RQ2 source representation | python results/evaluation/compute_metrics.py --check | Table 5 accuracy and total request tokens for text and images |
+| RQ3 parameter sensitivity | python results/evaluation/sensitivity.py | Figure 5 data and Figure 6 counts ([TikZ generator](../results/evaluation/figure6.py)) |
 | RQ3 component contribution | `python -m frugalloc ablation --variant ...` | Variant-specific final predictions |
 | RQ4 cross-model localization | Model-specific main pipeline | File and function predictions, runtime and token counts |
 

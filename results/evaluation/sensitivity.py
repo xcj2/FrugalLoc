@@ -47,13 +47,26 @@ def weights():
     control, = read("zero_weights.csv")
     if any(Decimal(control[a]) != 0 for a in AXES) or not 0 <= int(control["top30_hits"]) <= 274:
         raise ValueError("Invalid zero-weight control")
-    series = []
-    for i, axis in enumerate(AXES):
-        for w in axes[i]:
-            values = [v for k, v in grid.items() if k[i] == w]
-            series.append(dict(axis=axis, weight=w,
-                               mean_top30_hits=f"{Decimal(sum(values)) / len(values):.6f}",
-                               selected_hits=grid[SELECTED] if w == SELECTED[i] else ""))
+    # Panel a counts settings, not individual reports.
+    from collections import Counter
+    histogram = Counter(grid.values())
+    series = [dict(panel="a", top30_hits=h, combinations=n, rank_cutoff="",
+                   more_hits="", equal_hits="", fewer_hits="")
+              for h, n in sorted(histogram.items())]
+    # Panel b always compares the selected setting against the same alternatives.
+    best = max(grid.values())
+    selected = next(r for r in rows if tuple(r[a] for a in AXES) == SELECTED)
+    others = [r for r in rows if int(r["top30_hits"]) == best]
+    for r in rows:
+        counts = [int(r[f"top{k}_hits"]) for k in (1, 3, 5, 10, 20, 30)]
+        if min(counts) < 0 or counts != sorted(counts):
+            raise ValueError("Invalid cumulative hit counts")
+    for cutoff in (1, 3, 5, 10, 20):
+        field = f"top{cutoff}_hits"
+        differences = [int(selected[field]) - int(r[field]) for r in others]
+        series.append(dict(panel="b", top30_hits=best, combinations=len(others),
+                           rank_cutoff=cutoff, more_hits=sum(d > 0 for d in differences),
+                           equal_hits=differences.count(0), fewer_hits=sum(d < 0 for d in differences)))
     return series, len(eligible), grid[SELECTED], int(control["top30_hits"])
 
 

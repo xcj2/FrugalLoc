@@ -1,4 +1,7 @@
-Dataset,mean_annotated_text_tokens,mean_code_image_tokens,reduction_percent
-SWE-bench Lite,2274.60,1124.66,50.56
-SWE-bench Verified,2220.86,1119.70,49.58
-Multi-SWE-bench (Java),2372.46,1686.08,28.93
+Dataset,Input,top1,top3,top5,mean_total_tokens,reduction_percent
+SWE-bench Lite,Text,0.761,0.826,0.870,7057.58,
+SWE-bench Lite,Image,0.761,0.826,0.870,5893.46,16.49
+SWE-bench Verified,Text,0.870,0.870,0.870,7005.06,
+SWE-bench Verified,Image,0.870,0.870,0.870,5880.74,16.05
+Multi-SWE-bench (Java),Text,0.578,0.689,0.689,6991.94,
+Multi-SWE-bench (Java),Image,0.600,0.689,0.711,6293.72,9.99
